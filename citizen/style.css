@@ -1,0 +1,131 @@
+/* CoraNova · Report to Protect (citizen page)
+   Builds on ../shared/theme.css. Designed for phones outdoors: big targets,
+   high contrast, short text. Uses logical properties so Arabic (RTL) and
+   English (LTR) both lay out correctly. */
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;        /* fallback for older browsers */
+  min-height: 100dvh;       /* phones: ignores the collapsing address bar */
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .cn-mark { width: 40px; height: 40px; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-weight: 700; font-size: var(--fs-md); line-height: 1.25; }
+.brand small { font-size: var(--fs-sm); color: var(--ink-2); font-weight: 500; line-height: 1.3; }
+.lang {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  min-height: var(--tap); min-width: var(--tap); padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--primary);
+  font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+}
+.lang:hover { background: var(--primary-soft); }
+
+/* ---------- Text ---------- */
+.app h1 { font-size: var(--fs-2xl); line-height: 1.3; margin: 4px 0 12px; }
+.app h2 { font-size: var(--fs-xl); margin: 4px 0 12px; }
+.app h2 label { display: inline; font: inherit; color: inherit; margin: 0; }
+.app p { font-size: var(--fs-md); }
+.app .muted { font-size: var(--fs-base); color: var(--ink-2); }
+
+/* ---------- Buttons ---------- */
+.app .btn { display: flex; width: 100%; min-height: var(--tap-lg); font-size: var(--fs-md); margin-top: 12px; }
+.app .btn .icon { width: 1.35em; height: 1.35em; }
+.back {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  min-height: var(--tap); padding: 0 12px; margin-inline-start: -12px; margin-bottom: 8px;
+  background: none; border: 0; border-radius: var(--r-sm);
+  color: var(--primary); font: inherit; font-weight: 600; cursor: pointer;
+}
+.back:hover { background: var(--primary-soft); }
+
+/* ---------- Step progress ---------- */
+.steps { margin-bottom: 18px; }
+.steps-label { font-size: var(--fs-sm) !important; font-weight: 600; color: var(--ink-2); margin: 0 0 6px !important; }
+.steps-bar { display: flex; gap: 6px; }
+.steps-bar i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps-bar i.on { background: var(--primary); }
+
+/* ---------- Category tiles ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 128px; padding: 16px 10px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+  font: inherit; font-size: var(--fs-base); font-weight: 600; line-height: 1.35; text-align: center;
+  cursor: pointer; box-shadow: var(--shadow-1);
+}
+.tile:hover { border-color: var(--primary); }
+.tile-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.tile-icon .icon { width: 30px; height: 30px; }
+.tile.sel { border: 2px solid var(--primary); background: var(--primary-soft); }
+.tile.sel .tile-icon { background: var(--surface); }
+.tile-check {
+  position: absolute; top: 8px; inset-inline-end: 8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--primary); color: var(--on-primary);
+}
+.tile-check .icon { width: 16px; height: 16px; }
+
+/* ---------- Cards ---------- */
+.app .card { padding: 16px; margin-bottom: 14px; }
+.ask { background: var(--accent-soft); border: 1px solid var(--accent); border-inline-start-width: 5px; }
+.ask-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); margin: 0 0 6px !important; }
+.ask-title .icon { width: 1.4em; height: 1.4em; }
+.ask p { margin: 0 0 10px; }
+.kv-list { margin: 0; display: grid; gap: 4px; }
+.kv-list > div { display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 0.9375rem; }
+.kv-list dt { color: var(--ink-2); }
+.kv-list dt::after { content: ":"; }
+.kv-list dd { margin: 0; font-weight: 600; color: var(--ink); }
+.kv { font-size: 0.9375rem; color: var(--ink-2); margin: 4px 0 0 !important; }
+.kv b { color: var(--ink); }
+.loc-ok { border-color: var(--success); border-inline-start-width: 5px; }
+.loc-ok-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--success); margin: 0 !important; }
+
+/* ---------- Photo ---------- */
+.photo {
+  width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-lg);
+  background: var(--surface-2); border: 2px dashed var(--line-strong);
+  display: grid; place-items: center; overflow: hidden; color: var(--ink-2);
+}
+.photo.has-photo { border: 1px solid var(--line); background: var(--surface); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 500; padding: 12px; text-align: center; }
+.photo-empty .icon { width: 44px; height: 44px; }
+.hint { font-size: var(--fs-base) !important; color: var(--ink-2); margin: 10px 0 0 !important; }
+
+/* ---------- Note ---------- */
+.app textarea { min-height: 150px; font-size: var(--fs-md); }
+
+/* ---------- Messages ---------- */
+.err { margin: 12px 0; }
+.banner { margin-bottom: 16px; font-size: 0.9375rem; }
+
+/* ---------- Done ---------- */
+.done { text-align: center; margin-top: 16px; }
+.tick {
+  width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 16px;
+  display: grid; place-items: center;
+  background: var(--success-soft); color: var(--success); border: 2px solid var(--success);
+}
+.tick .icon { width: 44px; height: 44px; stroke-width: 2.5; }
+.safety { margin-top: 8px; text-align: start; }
+.safety p { font-size: var(--fs-base) !important; }
+
+.spacer { flex: 1; min-height: 16px; }
+
+/* Larger phones and desktop: keep the column readable */
+@media (min-width: 560px) {
+  .app { padding-top: 32px; }
+}
