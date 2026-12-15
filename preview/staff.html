@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- PREVIEW ONLY: same markup as staff/index.html, but loads the mock Supabase and mock config
+     instead of the real Supabase script and ../config.js. Sample data, nothing is saved online.
+     If you change staff/index.html, copy the change here too. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/assets/apple-touch-icon.png">
+  <title>Preview · Investigations · CoraNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../staff/style.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="has-preview">
+  <div class="preview-banner" role="note"><span><b>Preview</b> with sample data. Nothing is sent to a real database.</span>
+    <a href="citizen.html">Open citizen preview</a>
+    <button type="button" onclick="CORANOVA_MOCK.reset()">Reset sample data</button></div>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="../" aria-label="CoraNova home">
+        <svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="cn-mark-se" cx="32" cy="39" r="22"/><path class="cn-mark-la" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65A22 22 0 0 1 10.33 42.8z"/><path class="cn-mark-co" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65"/><path class="cn-mark-cn" d="M33 18h2.93l-2.23 25H19.3z"/><path class="cn-mark-bm" d="M33 18L19.6 42.6M35.93 18L33.5 42.6"/><path class="cn-mark-bl" transform="translate(.5 1.8)" d="M20.6 41.8c.4-1.6 2.6-2.4 4.6-1.8 1.4-.9 3.8-.6 4.6.7 1.6.3 2 2 .6 2.8-.8 1.4-3.2 1.6-4.6.9-1.6.8-4 .5-4.8-.6-.6-.4-.6-1.4-.4-2z"/><ellipse class="cn-mark-rg" cx="26.5" cy="43.4" rx="7.6" ry="3.2"/><circle class="cn-mark-ri" cx="32" cy="39" r="22"/><g transform="translate(35 8.5) rotate(-30) scale(.85) translate(-39.4 -10)"><rect class="cn-mark-sa" x="35.9" y="6.5" width="7" height="7" rx="1.2"/><rect class="cn-mark-sa" x="23.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="45.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="33" y="9.2" width="3.2" height="1.6"/><rect class="cn-mark-sa" x="42.6" y="9.2" width="3.2" height="1.6"/><circle class="cn-mark-dt" cx="39.4" cy="10" r="1.7"/></g></svg>
+        <span class="brand-text"><span class="wordmark">Cora<span class="wordmark-accent">Nova</span></span><span class="brand-sub">Investigations · From Space to Shore</span></span>
+      </a>
+      <div id="who" class="who"></div>
+    </div>
+    <nav id="tabs" hidden aria-label="Staff sections">
+      <button type="button" data-tab="reports" class="on">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8"/><path d="M3 13v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6h-5l-1.5 2.5h-5L8 13H3z"/></svg>Citizen reports</button>
+      <button type="button" data-tab="requests">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 11.5l3-3 4 4-3 3z"/><path d="M10 10L6.5 6.5M14 14l3.5 3.5"/><path d="M4 9l2.5-2.5L4 4 1.5 6.5zM20 15l2.5 2.5L20 20l-2.5-2.5z"/><path d="M14.5 20.5a5 5 0 0 0 6-6"/></svg>Verification requests</button>
+      <button type="button" data-tab="investigations">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Investigations</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <script src="../shared/icons.js"></script>
+  <script src="mock-supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="mock-config.js"></script>
+  <script src="../staff/app.js"></script>
+</body>
+</html>

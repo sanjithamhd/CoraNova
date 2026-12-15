@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- PREVIEW ONLY: a starting point for the offline preview. Not part of the deployed site. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/assets/apple-touch-icon.png">
+  <title>Preview · CoraNova</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <style>
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+    ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+    li a { display: block; }
+    code { font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="wordmark">Cora<span class="wordmark-accent">Nova</span> preview</h1>
+    <p class="muted">Runs without Supabase, using sample data kept in this browser. Nothing is sent anywhere.</p>
+    <ul>
+      <li><a class="card" href="citizen.html"><b>Citizen page</b> (Report to Protect)<br><span class="muted">Normal report flow, Arabic first</span></a></li>
+      <li><a class="card" href="citizen.html?req=CW-20261206-24.188N53.378E&amp;lat=24.188&amp;lon=53.378&amp;date=2026-12-06"><b>Citizen page from a “Satellite asks you” link</b><br><span class="muted">Shows the request card with location, date and ID</span></a></li>
+      <li><a class="card" href="staff.html"><b>Staff page</b><br><span class="muted">Already signed in as a demo ranger. 5 reports, 3 requests, 3 investigations</span></a></li>
+      <li><a class="card" href="logos.html"><b>Logo</b><br><span class="muted">Every size, light, dark and one colour, plus the logo files</span></a></li>
+      <li><a class="card" href="swatches.html"><b>Palette comparison</b><br><span class="muted">Sand &amp; Sea (current), Mangrove, Pearl</span></a></li>
+    </ul>
+    <div class="alert alert--info"><p>Serve the project folder with a local server (for example <code>npx serve</code> or <code>python3 -m http.server</code>) and open <code>/preview/</code>. Location only works on <code>localhost</code> or https.</p></div>
+  </main>
+</body>
+</html>

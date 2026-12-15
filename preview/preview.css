@@ -1,0 +1,14 @@
+/* PREVIEW ONLY: the "sample data" banner shown above the preview pages */
+.preview-banner {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--warning-soft); color: var(--ink);
+  border-bottom: 2px solid var(--warning-line); font-size: 0.875rem; text-align: center;
+}
+.preview-banner b { color: var(--warning); }
+.preview-banner button, .preview-banner a {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--primary); font: inherit; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; text-decoration: none;
+}
+/* The banner pushes the staff header down: keep the sticky header below it */
+body.has-preview .bar { top: 0; }

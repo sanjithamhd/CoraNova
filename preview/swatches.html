@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- PREVIEW ONLY: compare the three CoraNova palettes side by side.
+     Default = "Sand & Sea" (shared/theme.css). Alternatives = shared/theme-alternatives.css. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/assets/apple-touch-icon.png">
+  <title>Palettes · CoraNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/theme-alternatives.css">
+  <style>
+    body { background: #FFFFFF; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
+    .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .panel { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; align-content: start; }
+    .panel h2 { margin: 0; font-size: 1.25rem; }
+    .panel .sub { margin: -10px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+    .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .chip { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+    .chip i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.15); flex: none; }
+    .chip code { font-size: 0.75rem; color: var(--ink-2); }
+    .names { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 1.375rem; }
+    .names [lang="ar"] { font-weight: 700; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tile-demo { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; font-weight: 600; min-width: 140px; }
+    .tile-demo span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+    .tile-demo .icon { width: 26px; height: 26px; }
+    .panel label { margin-top: 0; }
+    @media (max-width: 1000px) { .panels { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CoraNova palettes</h1>
+    <p class="muted">All three are light, high-contrast and checked for WCAG AA. To switch, see the note at the top of <code>shared/theme-alternatives.css</code>.</p>
+    <div class="panels" id="panels"></div>
+  </div>
+  <script src="../shared/icons.js"></script>
+  <script>
+    (function () {
+      var I = window.CN_ICONS;
+      var themes = [['sand', 'Sand & Sea', 'Current default: warm sand, deep-sea blue, coral accent'],
+                    ['mangrove', 'Mangrove', 'Sand, mangrove green, ochre accent'],
+                    ['pearl', 'Pearl', 'Cool pearl grey, navy, lagoon-teal accent']];
+      var tokens = ['--bg', '--surface', '--ink', '--ink-2', '--primary', '--accent', '--line-strong', '--warning-soft'];
+      function pill(tone, icon, text) { return '<span class="pill" data-tone="' + tone + '">' + I.icon(icon) + text + '</span>'; }
+      var html = themes.map(function (t) {
+        return '<section class="panel" data-theme="' + t[0] + '" aria-labelledby="h-' + t[0] + '">' +
+          '<h2 id="h-' + t[0] + '">' + t[1] + '</h2><p class="sub">' + t[2] + '</p>' +
+          '<div class="names">' + I.mark() + '<span class="wordmark">Cora<span class="wordmark-accent">Nova</span></span><span lang="ar" dir="rtl">كورا نوفا</span></div>' +
+          '<div class="chips" data-chips></div>' +
+          '<div class="row"><button type="button" class="btn">' + I.icon('send') + 'Send report</button><button type="button" class="btn secondary">Continue without photo</button></div>' +
+          '<div class="card"><b>Satellite asks you</b><p class="muted" style="margin:4px 0 0">A satellite noticed a change in water colour near this spot. Could you take a look and send a photo?</p></div>' +
+          '<div class="alert alert--info">' + I.icon('info') + '<p>Info: this is a prototype.</p></div>' +
+          '<div class="alert alert--success">' + I.icon('check_circle') + '<p>Saved.</p></div>' +
+          '<div class="alert alert--warning">' + I.icon('shield') + '<p>Safety: do not touch dead animals.</p></div>' +
+          '<div class="alert alert--danger">' + I.icon('alert') + '<p>Could not send. Please try again in a moment.</p></div>' +
+          '<div class="row">' + pill('info', 'dot', 'New') + pill('warning', 'clock', 'Under review') + pill('danger', 'alert', 'Supports alert') + pill('success', 'check_circle', 'Resolved: no issue') + pill('neutral', 'minus_circle', 'Not relevant') + pill('accent', 'flag', 'Escalated') + '</div>' +
+          '<div class="row"><span class="tile-demo"><span>' + I.icon('dead_fish') + '</span>Dead fish</span><span class="tile-demo" lang="ar" dir="rtl"><span>' + I.icon('water_colour') + '</span>لون مياه غير عادي</span></div>' +
+          '<div><label for="f-' + t[0] + '">Anomaly ID</label><input id="f-' + t[0] + '" placeholder="CW-…"></div>' +
+          '</section>';
+      }).join('');
+      document.getElementById('panels').innerHTML = html;
+      Array.prototype.forEach.call(document.querySelectorAll('.panel'), function (p) {
+        var cs = getComputedStyle(p);
+        p.querySelector('[data-chips]').innerHTML = tokens.map(function (k) {
+          var v = cs.getPropertyValue(k).trim();
+          return '<span class="chip"><i style="background:' + v + '"></i><span>' + k.slice(2) + '<br><code>' + v + '</code></span></span>';
+        }).join('');
+      });
+    })();
+  </script>
+</body>
+</html>
