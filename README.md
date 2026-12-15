@@ -3,9 +3,9 @@
 **An early-warning system for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra, UAE.**
 Tatweer Hackathon Edition 2 · Track 1: Environment · Team Anthos Terra
 
-**Live demo:** https://coranova.vercel.app
-**Satellite console:** https://coranova.projects.earthengine.app/view/coranova
-**Staff Sign In** coranovaapp16@gmail.com, hello26@
+- **Live demo:** https://coranova.vercel.app
+- **Satellite console:** https://coranova.projects.earthengine.app/view/coranova
+- **Staff Sign In** coranovaapp16@gmail.com, hello26@
 
 ## The problem at Mirfa
 
