@@ -88,4 +88,4 @@ Full steps: [`docs/SETUP.md`](docs/SETUP.md).
 | Insia | Testing and documentation | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
 | Saima | Researcher | Dubai College of Tourism; Level 3 in Tourism Operations |
 
-Supervisor: Dr. H. Shaheen, University of West London, Ras Al Khaimah
+-
