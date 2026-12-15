@@ -16,7 +16,7 @@ var C = CW.CONFIG, G = CW.geo;
 // Patches smaller than this without a chlorophyll signal are always Low
 var C_SMALL_KM2 = 0.5;
 
-var CITIZEN_URL = 'https://coranova.vercel.app/citizen/';
+var CITIZEN_URL = 'https://coranova.vercel.app/citizen';
 
 // ---------------------------------------------------------------------------
 // Style
