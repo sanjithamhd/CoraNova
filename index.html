@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CoraNova · From Space to Shore</title>
+  <meta name="description" content="CoraNova: a satellite early-warning prototype for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra, UAE. Tatweer Hackathon Edition 2, Track 1: Environment.">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta property="og:title" content="CoraNova · From Space to Shore">
+  <meta property="og:description" content="Satellite early warning for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra. Prototype.">
+  <link rel="icon" href="shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="shared/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="shared/theme.css">
+  <style>
+    .page { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+
+    /* ---------- Header: the only place the logo and name appear ---------- */
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 0 14px; border-bottom: 1px solid var(--line); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); font-size: 1.25rem; }
+    .logo:hover { color: var(--ink); }
+    .logo .cn-mark { width: 40px; height: 40px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px;
+      border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface);
+      color: var(--primary); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--primary-soft); }
+
+    /* ---------- Hero: story on one side, the product on the other ---------- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding: 48px 0 40px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primary); margin: 0 0 14px; }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); flex: none; }
+    .hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
+    [dir="rtl"] .hero h1 { line-height: 1.35; letter-spacing: 0; }
+    .hero h1 .place { color: var(--primary); }
+    .hero .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--ink-2); max-width: 34em; margin: 0 0 26px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-lg { min-height: 56px; padding: 12px 24px; font-size: 1.0625rem; }
+    .text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; font-weight: 600; }
+    .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink-2); font-size: .9375rem; }
+    .trust li { display: inline-flex; align-items: center; gap: 6px; }
+    .trust .icon { color: var(--success); }
+
+    /* Product picture: an example alert on a map of the coast */
+    .showcase { position: relative; margin: 0 0 30px; }
+    .map { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
+    .map .sea { fill: #2F7DB0; } .map .shallow { fill: #4A93C2; } .map .sand { fill: #E2CFA4; } .map .shore { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-opacity: .85; }
+    .map .bloom { fill: #D9622B; } .map .ring { fill: none; stroke: #E2A33B; stroke-width: 3; stroke-dasharray: 7 6; }
+    .map .beam { fill: #FFFFFF; fill-opacity: .2; } .map .sat { fill: #10222E; } .map .dot { fill: #E2A33B; }
+    .alert-card {
+      position: absolute; inset-inline-end: -18px; bottom: -30px; width: min(300px, 78%);
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; padding: 16px;
+      box-shadow: 0 8px 24px rgba(16, 34, 46, .12);
+    }
+    .alert-card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .alert-card .kicker { font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
+    .alert-card h3 { font-size: 1.0625rem; margin: 0 0 2px; }
+    .alert-card .where { font-size: .9375rem; color: var(--ink-2); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+    .alert-card .ask { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .9375rem; }
+    .showcase figcaption { padding-inline-end: 300px; margin-top: 10px; font-size: .875rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+
+    /* ---------- Sections below the hero ---------- */
+    .section { padding: 28px 0 8px; }
+    .section-title { font-size: 1.375rem; margin: 0 0 14px; }
+    .entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .entry {
+      display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+      padding: 22px; color: var(--ink); text-decoration: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .entry:hover { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); color: var(--ink); }
+    .entry-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+    .entry-icon .icon { width: 28px; height: 28px; }
+    .entry-who { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin: 0; }
+    .entry h3 { font-size: 1.25rem; margin: 0; }
+    .entry p { margin: 0; color: var(--ink-2); }
+    .entry-go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--primary); }
+    .entry-note { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--ink-2); }
+    /* Earth Engine card: while its href is still "#", show it as "link coming soon" (pure CSS) */
+    .entry .soon { display: none; }
+    .entry[href="#"] { border-style: dashed; background: var(--surface-2); cursor: default; }
+    .entry[href="#"]:hover { border-color: var(--line-strong); box-shadow: none; }
+    .entry[href="#"] .soon { display: inline-flex; }
+    .entry[href="#"] .entry-go { display: none; }
+    .entry[href="#"] .entry-icon { background: var(--surface); }
+
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .steps li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
+    .step-n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 700; }
+    .steps b { display: block; margin-bottom: 2px; }
+    .steps .step-text { color: var(--ink-2); }
+
+    .note { margin-top: 28px; }
+    .site-footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-sm); }
+    .site-footer p { margin: 0 0 6px; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 0 24px; }
+      .alert-card { position: relative; inset: auto; width: auto; margin-top: -48px; margin-inline: 14px; }
+      .showcase figcaption { padding-inline-end: 0; }
+      .showcase { margin-bottom: 0; }
+    }
+    @media (max-width: 860px) { .entries, .steps { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 420px) {
+      .header-actions .pill { display: none; }
+      .btn-lg { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="logo" href="./" aria-label="CoraNova home">
+        <svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="cn-mark-se" cx="32" cy="39" r="22"/><path class="cn-mark-la" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65A22 22 0 0 1 10.33 42.8z"/><path class="cn-mark-co" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65"/><path class="cn-mark-cn" d="M33 18h2.93l-2.23 25H19.3z"/><path class="cn-mark-bm" d="M33 18L19.6 42.6M35.93 18L33.5 42.6"/><path class="cn-mark-bl" transform="translate(.5 1.8)" d="M20.6 41.8c.4-1.6 2.6-2.4 4.6-1.8 1.4-.9 3.8-.6 4.6.7 1.6.3 2 2 .6 2.8-.8 1.4-3.2 1.6-4.6.9-1.6.8-4 .5-4.8-.6-.6-.4-.6-1.4-.4-2z"/><ellipse class="cn-mark-rg" cx="26.5" cy="43.4" rx="7.6" ry="3.2"/><circle class="cn-mark-ri" cx="32" cy="39" r="22"/><g transform="translate(35 8.5) rotate(-30) scale(.85) translate(-39.4 -10)"><rect class="cn-mark-sa" x="35.9" y="6.5" width="7" height="7" rx="1.2"/><rect class="cn-mark-sa" x="23.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="45.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="33" y="9.2" width="3.2" height="1.6"/><rect class="cn-mark-sa" x="42.6" y="9.2" width="3.2" height="1.6"/><circle class="cn-mark-dt" cx="39.4" cy="10" r="1.7"/></g></svg>
+        <span class="wordmark">Cora<span class="wordmark-accent">Nova</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="pill" data-tone="warning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="prototype">Prototype</span></span>
+        <button type="button" class="lang-btn" id="lang-btn" lang="ar" aria-label="التبديل إلى العربية"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label">العربية</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow"><span data-i18n="eyebrow">From Space to Shore</span></p>
+          <h1 id="hero-title" data-i18n-html="h1">Early warning for harmful algal blooms on the <span class="place">Mirfa–Marawah coast</span></h1>
+          <p class="lead" data-i18n="lead">Satellites check the water every few days. When its colour changes, CoraNova alerts rangers and asks people on the shore to take a look.</p>
+          <div class="ctas">
+            <a class="btn btn-lg" href="citizen/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="ctaReport">Report something in the sea</span></a>
+            <a class="btn secondary btn-lg" href="staff/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-i18n="ctaStaff">Staff sign-in</span></a>
+            <a class="text-link" href="#how"><span data-i18n="ctaHow">How it works</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+          </div>
+          <ul class="trust">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n="trust1">Free, no sign-up to report</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n="trust2">Arabic and English</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n-html="trust3">Built on <bdi dir="ltr">Copernicus Sentinel-2</bdi> satellite data</span></li>
+          </ul>
+        </div>
+
+        <figure class="showcase">
+          <svg class="map" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+            <rect class="sea" width="520" height="400"/>
+            <path class="shallow" d="M22 50c30-24 82-22 102 4 18 22-6 50-40 52-40 2-90-24-62-56zM382 196c30-14 76-6 86 16 10 24-26 40-62 36-32-4-54-34-24-52z"/>
+            <path class="sand" d="M52 60c18-12 46-10 56 4 8 13-8 27-29 27-24 0-43-19-27-31zM410 206c14-7 37-4 42 7 5 12-12 19-28 18-16-2-27-16-14-25z"/>
+            <path class="sand" d="M0 300c48-14 92 4 136 14s92 2 132-18 86-26 130-10 82 20 122 10V400H0z"/>
+            <path class="shore" d="M0 300c48-14 92 4 136 14s92 2 132-18 86-26 130-10 82 20 122 10"/>
+            <path class="beam" d="M398 66l18 10-152 106h-58z"/>
+            <path class="bloom" transform="translate(-50 -70)" d="M232 236c6-16 26-22 42-16 12-8 32-4 38 8 14 4 18 18 8 28-2 14-20 20-34 14-12 8-32 6-38-6-14-4-22-16-16-28z"/>
+            <ellipse class="ring" cx="226" cy="172" rx="70" ry="34"/>
+            <g transform="translate(404 66) rotate(-30)">
+              <rect class="sat" x="-11" y="-11" width="22" height="22" rx="4"/>
+              <rect class="sat" x="-50" y="-8" width="32" height="16" rx="3"/><rect class="sat" x="18" y="-8" width="32" height="16" rx="3"/>
+              <rect class="sat" x="-19" y="-3" width="9" height="6"/><rect class="sat" x="10" y="-3" width="9" height="6"/>
+              <circle class="dot" r="5"/>
+            </g>
+          </svg>
+          <div class="alert-card" aria-label="Example alert">
+            <div class="row"><span class="kicker" data-i18n="cardKicker">Example alert</span><span class="pill" data-tone="warning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="cardStatus">Under review</span></span></div>
+            <h3 data-i18n="cardTitle">Water colour change</h3>
+            <p class="where"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="cardWhere">Off Mirfa · Al Dhafra</span></p>
+            <div class="ask"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="cardAsk">Satellite asks you: send a photo</span></div>
+          </div>
+          <figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7h.01"/></svg><span data-i18n="caption">Illustration of how an alert looks. Not live data.</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="go-title">
+        <h2 id="go-title" class="section-title" data-i18n="goTitle">Choose where to go</h2>
+        <div class="entries">
+          <a class="entry" href="citizen/">
+            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+            <p class="entry-who" data-i18n="c1who">For citizens, fishermen and beach visitors</p>
+            <h3 data-i18n="c1title">Report to Protect</h3>
+            <p data-i18n="c1text">Report unusual water, dead fish, oil or litter from your phone in under a minute. Arabic first, no sign-up.</p>
+            <span class="entry-go"><span data-i18n="c1go">Open the reporting page</span><svg class="icon icon--dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="entry" href="staff/">
+            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg></span>
+            <p class="entry-who" data-i18n="c2who">For rangers and scientists</p>
+            <h3 data-i18n="c2title">Investigations</h3>
+            <p data-i18n="c2text">Review citizen reports, send “Satellite asks you” requests with a QR code, and track field investigations.</p>
+            <span class="entry-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-i18n="c2note">Staff sign-in required</span></span>
+            <span class="entry-go"><span data-i18n="c2go">Open investigations</span><svg class="icon icon--dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <!-- Earth Engine App link: replace href="#" with the published Earth Engine App URL
+               (ask the Earth Engine lead for it). As long as href is "#", this card is styled
+               as "Link coming soon" automatically. Example:
+               <a class="entry" id="ee" href="https://YOUR-PROJECT.projects.earthengine.app/view/YOUR-APP"> -->
+          <a class="entry" id="ee" href="https://coranova.projects.earthengine.app/view/coranova" target="_blank" rel="noopener">
+            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 11.5l3-3 4 4-3 3z"/><path d="M10 10L6.5 6.5M14 14l3.5 3.5"/><path d="M4 9l2.5-2.5L4 4 1.5 6.5zM20 15l2.5 2.5L20 20l-2.5-2.5z"/><path d="M14.5 20.5a5 5 0 0 0 6-6"/></svg></span>
+            <p class="entry-who" data-i18n="c3who">For scientists</p>
+            <h3 data-i18n="c3title">Satellite console</h3>
+            <p data-i18n="c3text">Explore Sentinel-2 water-colour anomalies on real satellite data in Google Earth Engine, with the reason behind each priority.</p>
+            <span class="soon pill" data-tone="neutral"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="c3soon">Link coming soon</span></span>
+            <span class="entry-go"><span data-i18n="c3go">Open the console</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title" class="section-title" data-i18n="howTitle">How it works</h2>
+        <ol class="steps">
+          <li><span class="step-n" aria-hidden="true">1</span><div><b data-i18n="s1t">Detect</b><span class="step-text" data-i18n="s1">Each new Sentinel-2 image is compared with the same spot’s own seasonal history.</span></div></li>
+          <li><span class="step-n" aria-hidden="true">2</span><div><b data-i18n="s2t">Verify</b><span class="step-text" data-i18n="s2">Clouds, tide and image artefacts are filtered out, and the next satellite pass is checked.</span></div></li>
+          <li><span class="step-n" aria-hidden="true">3</span><div><b data-i18n="s3t">Act</b><span class="step-text" data-i18n="s3">People on the shore send photos, and staff review them and investigate in the field.</span></div></li>
+        </ol>
+      </section>
+
+      <div class="alert alert--info note" role="note">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7h.01"/></svg>
+        <p data-i18n-html="note"><b>This is a prototype.</b> A satellite signal or a citizen report is supporting evidence only. A harmful algal bloom can only be confirmed by a laboratory test.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="foot1">Tatweer Hackathon Edition 2 · Track 1: Environment</p>
+      <p data-i18n="foot2">Built on public data, including Copernicus Sentinel-2 (ESA). Full credits in the project README.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* Home page language switch (English default here; the choice is shared with the citizen page).
+       Arabic strings are new and should be checked by a native speaker. */
+    (function () {
+      'use strict';
+      var AR = {
+        prototype: 'نموذج أولي',
+        eyebrow: 'من الفضاء إلى الشاطئ',
+        h1: 'إنذار مبكر لازدهار الطحالب الضارة على <span class="place">ساحل المرفأ ومروح</span>',
+        lead: 'تفحص الأقمار الصناعية المياه كل بضعة أيام. وعندما يتغير لونها، ينبّه كورا نوفا الحراس ويطلب من رواد الشاطئ إلقاء نظرة.',
+        ctaReport: 'أبلغ عن شيء في البحر', ctaStaff: 'دخول الموظفين', ctaHow: 'كيف يعمل',
+        trust1: 'مجاني، بلا تسجيل للإبلاغ', trust2: 'بالعربية والإنجليزية',
+        trust3: 'مبني على بيانات القمر الصناعي <bdi dir="ltr">Copernicus Sentinel-2</bdi>',
+        cardKicker: 'مثال على تنبيه', cardStatus: 'قيد المراجعة', cardTitle: 'تغيّر في لون المياه', cardWhere: 'قبالة المرفأ · الظفرة',
+        cardAsk: 'القمر الصناعي يسألك: أرسل صورة', caption: 'رسم توضيحي لشكل التنبيه، وليس بيانات حية.',
+        goTitle: 'اختر وجهتك',
+        c1who: 'للمواطنين والصيادين وزوار الشاطئ', c1title: 'أبلغ لتحمي',
+        c1text: 'أبلغ عن مياه غير عادية أو أسماك نافقة أو نفط أو نفايات من هاتفك في أقل من دقيقة. بالعربية أولاً ودون تسجيل.', c1go: 'افتح صفحة البلاغات',
+        c2who: 'للحراس والعلماء', c2title: 'التحقيقات',
+        c2text: 'راجع بلاغات المواطنين، وأرسل طلبات «القمر الصناعي يسألك» برمز QR، وتابع التحقيقات الميدانية.', c2note: 'يتطلب دخول الموظفين', c2go: 'افتح التحقيقات',
+        c3who: 'للعلماء', c3title: 'منصة الأقمار الصناعية',
+        c3text: 'استكشف تغيرات لون المياه من بيانات Sentinel-2 الحقيقية على Google Earth Engine، مع سبب كل أولوية.', c3soon: 'الرابط قريباً', c3go: 'افتح المنصة',
+        howTitle: 'كيف يعمل',
+        s1t: 'الرصد', s1: 'تُقارن كل صورة جديدة من Sentinel-2 بتاريخ الموقع نفسه في الموسم ذاته.',
+        s2t: 'التحقق', s2: 'تُستبعد الغيوم والمد وأخطاء الصور، ويُراجع مرور القمر الصناعي التالي.',
+        s3t: 'الاستجابة', s3: 'يرسل رواد الشاطئ الصور، ويراجعها الفريق ويحقق ميدانياً.',
+        note: '<b>هذا نموذج أولي.</b> إشارة القمر الصناعي أو بلاغ المواطن دليل مساعد فقط. لا يمكن تأكيد ازدهار الطحالب الضارة إلا بفحص مخبري.',
+        foot1: 'هاكاثون تطوير، النسخة الثانية · المسار الأول: البيئة',
+        foot2: 'مبني على بيانات عامة، منها Copernicus Sentinel-2 (وكالة الفضاء الأوروبية). المصادر كاملة في ملف README.',
+        title: 'كورا نوفا · من الفضاء إلى الشاطئ', btnLabel: 'English', btnAria: 'Switch to English', btnLang: 'en', cardAria: 'مثال على تنبيه'
+      };
+      var EN = { title: document.title, btnLabel: 'العربية', btnAria: 'التبديل إلى العربية', btnLang: 'ar', cardAria: 'Example alert' };
+      var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html]');
+      Array.prototype.forEach.call(nodes, function (n) {
+        var k = n.getAttribute('data-i18n') || n.getAttribute('data-i18n-html');
+        EN[k] = n.getAttribute('data-i18n') ? n.textContent : n.innerHTML;
+      });
+      var KEY = 'coranova.lang', btn = document.getElementById('lang-btn'), label = document.getElementById('lang-label');
+      function apply(lang) {
+        var T = lang === 'ar' ? AR : EN;
+        document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        Array.prototype.forEach.call(nodes, function (n) {
+          var k = n.getAttribute('data-i18n') || n.getAttribute('data-i18n-html');
+          if (T[k] === undefined) return;
+          if (n.getAttribute('data-i18n')) n.textContent = T[k]; else n.innerHTML = T[k];
+        });
+        document.title = T.title; label.textContent = T.btnLabel; btn.setAttribute('aria-label', T.btnAria); btn.setAttribute('lang', T.btnLang);
+        document.querySelector('.alert-card').setAttribute('aria-label', T.cardAria);
+      }
+      var lang = 'en';
+      try { var v = localStorage.getItem(KEY); if (v === 'ar' || v === 'en') lang = v; } catch (e) { /* ignore */ }
+      if (lang === 'ar') apply('ar');
+      btn.addEventListener('click', function () {
+        lang = lang === 'ar' ? 'en' : 'ar'; apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
+      });
+    })();
+  </script>
+</body>
+</html>
