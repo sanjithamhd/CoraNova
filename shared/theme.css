@@ -1,0 +1,237 @@
+/* ==========================================================================
+   CoraNova shared theme
+   One design system for index.html, citizen/ and staff/.
+   Light, high-contrast, sun-readable. All colour pairs checked for WCAG AA.
+   To try another palette: load shared/theme-alternatives.css after this file
+   and set data-theme="mangrove" or data-theme="pearl" on <html>.
+   ========================================================================== */
+
+/* ---------- 1. Tokens (default palette: "Sand & Sea") -------------------- */
+:root,
+[data-theme="sand"] {
+  /* Surfaces */
+  --bg: #F6F1E7;            /* warm sand page background */
+  --surface: #FFFFFF;       /* cards, inputs */
+  --surface-2: #EDE5D3;     /* subtle panels, empty photo box */
+
+  /* Text */
+  --ink: #10222E;           /* body text: 14.5:1 on --bg */
+  --ink-2: #4A5660;         /* secondary text: 6.7:1 on --bg */
+
+  /* Lines */
+  --line: #D9CFBA;          /* decorative card borders */
+  --line-strong: #7A7262;   /* input and tile borders: 4.2:1 on --bg */
+
+  /* Brand */
+  --primary: #0A4A75;       /* deep-sea blue: 9.3:1 with white */
+  --primary-hover: #083A5C;
+  --primary-soft: #E2EDF5;
+  --on-primary: #FFFFFF;
+  --accent: #A63F16;        /* coral: 5.6:1 on --bg */
+  --accent-soft: #FAEBE2;
+  --mark-sea: #2F7DB0;      /* logo: sea inside the Earth view */
+  --mark-land: #E2CFA4;     /* logo: sandy shore */
+  --mark-rim: #10222E;      /* logo: Earth outline */
+  --mark-beam: #FFFFFF;     /* logo: satellite beam and coastline */
+  --mark-bloom: #D9622B;    /* logo: the bloom */
+  --mark-ring: #E2A33B;     /* logo: target ring */
+  --mark-sat: #10222E;      /* logo: satellite */
+  --mark-dot: #E2A33B;      /* logo: satellite sensor dot */
+
+  /* Status (text colour on its soft background is >= 6:1) */
+  --info: #0A4A75;     --info-soft: #E2EDF5;
+  --success: #17643F;  --success-soft: #E2F1E8;
+  --warning: #7A4800;  --warning-soft: #FBF0D6;  --warning-line: #C98A1E;
+  --danger: #A1282E;   --danger-soft: #FAE6E6;
+  --neutral: #4A5660;  --neutral-soft: #ECE7DC;
+
+  --focus: #A63F16;         /* focus ring: 5.6:1 on --bg, distinct from blue buttons */
+}
+
+:root {
+  /* Type */
+  --font: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --fs-sm: 0.875rem;   /* 14px: meta only, never body copy on citizen screens */
+  --fs-base: 1rem;     /* 16px */
+  --fs-md: 1.0625rem;  /* 17px */
+  --fs-lg: 1.25rem;    /* 20px */
+  --fs-xl: 1.5rem;     /* 24px */
+  --fs-2xl: 1.875rem;  /* 30px */
+  --fs-3xl: 2.5rem;    /* 40px */
+  --lh: 1.6;
+  --lh-tight: 1.3;
+
+  /* Spacing (4px grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* Shape */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(16, 34, 46, 0.06), 0 1px 3px rgba(16, 34, 46, 0.08);
+
+  /* Touch */
+  --tap: 44px;         /* minimum tap target */
+  --tap-lg: 56px;      /* primary citizen buttons (wet hands, sunlight) */
+}
+
+/* ---------- 2. Base ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;   /* long IDs and URLs never cause sideways scrolling */
+}
+h1, h2, h3 { line-height: var(--lh-tight); color: var(--ink); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-4); }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:hover { color: var(--primary-hover); }
+img, svg { max-width: 100%; }
+bdi { unicode-bidi: isolate; }
+
+/* Arabic must never be letter-spaced: it breaks letter joining */
+:lang(ar), [dir="rtl"] { letter-spacing: 0 !important; }
+
+/* Keyboard focus: always visible */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+[tabindex="-1"]:focus-visible { outline: none; }  /* headings that receive focus after a screen change */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 3. Icons ------------------------------------------------------ */
+.icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+.icon--lg { width: 1.75em; height: 1.75em; }
+/* Directional icons (arrows) point the other way in Arabic */
+[dir="rtl"] .icon--dir { transform: scaleX(-1); }
+
+/* ---------- 4. Brand ------------------------------------------------------ */
+.cn-mark { width: 36px; height: 36px; flex: none; display: block; overflow: visible; }
+.cn-mark .cn-mark-se { fill: var(--mark-sea); }
+.cn-mark .cn-mark-la { fill: var(--mark-land); }
+.cn-mark .cn-mark-co { fill: none; stroke: var(--mark-beam); stroke-width: 1.6; stroke-linecap: round; }
+.cn-mark .cn-mark-cn { fill: var(--mark-beam); fill-opacity: .22; }
+.cn-mark .cn-mark-bm { fill: none; stroke: var(--mark-beam); stroke-width: 1.6; stroke-linecap: round; stroke-opacity: .9; }
+.cn-mark .cn-mark-bl { fill: var(--mark-bloom); }
+.cn-mark .cn-mark-rg { fill: none; stroke: var(--mark-ring); stroke-width: 1.8; }
+.cn-mark .cn-mark-ri { fill: none; stroke: var(--mark-rim); stroke-width: 3; }
+.cn-mark .cn-mark-sa { fill: var(--mark-sat); }
+.cn-mark .cn-mark-dt { fill: var(--mark-dot); }
+.wordmark { font-weight: 700; color: var(--ink); letter-spacing: 0; white-space: nowrap; }
+.wordmark-accent { color: var(--primary); }
+
+/* ---------- 5. Buttons ---------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 48px; min-width: var(--tap);
+  padding: 10px 20px;
+  border: 2px solid var(--primary); border-radius: var(--r-md);
+  background: var(--primary); color: var(--on-primary);
+  font: inherit; font-size: var(--fs-base); font-weight: 600; line-height: 1.3;
+  text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+.btn.secondary, .btn.ghost {
+  background: var(--surface); color: var(--primary); border-color: var(--line-strong);
+}
+.btn.secondary:hover, .btn.ghost:hover { background: var(--primary-soft); color: var(--primary-hover); border-color: var(--primary); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+.btn--block { display: flex; width: 100%; }
+
+/* ---------- 6. Cards ------------------------------------------------------ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- 7. Status pills (always icon + text, never colour alone) ----- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+  font-size: var(--fs-sm); font-weight: 600; line-height: 1.4;
+  white-space: nowrap; vertical-align: middle;
+  background: var(--neutral-soft); color: var(--neutral);
+}
+[dir="rtl"] .pill { padding: 3px 8px 3px 10px; }
+.pill .icon { width: 1em; height: 1em; vertical-align: 0; }
+.pill[data-tone="info"]    { background: var(--info-soft);    color: var(--info); }
+.pill[data-tone="success"] { background: var(--success-soft); color: var(--success); }
+.pill[data-tone="warning"] { background: var(--warning-soft); color: var(--warning); }
+.pill[data-tone="danger"]  { background: var(--danger-soft);  color: var(--danger); }
+.pill[data-tone="accent"]  { background: var(--accent-soft);  color: var(--accent); }
+
+/* ---------- 8. Alerts ----------------------------------------------------- */
+.alert {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-inline-start-width: 5px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-base);
+}
+.alert > .icon { width: 1.5em; height: 1.5em; margin-top: 1px; }
+.alert p { margin: 0; }
+.alert--info    { background: var(--info-soft);    border-color: var(--info); }
+.alert--info > .icon { color: var(--info); }
+.alert--success { background: var(--success-soft); border-color: var(--success); }
+.alert--success > .icon { color: var(--success); }
+.alert--warning { background: var(--warning-soft); border-color: var(--warning-line); }
+.alert--warning > .icon { color: var(--warning); }
+.alert--danger  { background: var(--danger-soft);  border-color: var(--danger); }
+.alert--danger > .icon { color: var(--danger); }
+
+/* ---------- 9. Form fields ------------------------------------------------ */
+label { display: block; font-weight: 600; font-size: 0.9375rem; color: var(--ink); margin: var(--sp-3) 0 6px; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;            /* 16px stops iPhone Safari zooming on focus */
+  line-height: 1.4;
+}
+textarea { min-height: 110px; resize: vertical; }
+input[readonly] { background: var(--surface-2); }
+input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: 1; }
+input[type="checkbox"], input[type="radio"] {
+  width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0;
+  accent-color: var(--primary); flex: none;
+}
+input:hover, select:hover, textarea:hover { border-color: var(--ink-2); }
+
+/* ---------- 10. Small helpers -------------------------------------------- */
+.muted { color: var(--ink-2); }
+.prototype-tag { display: inline-flex; }

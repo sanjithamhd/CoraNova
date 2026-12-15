@@ -1,0 +1,61 @@
+/* ==========================================================================
+   CoraNova: two alternative palettes, ready to swap.
+   Every pair below was checked for WCAG AA, like the default palette.
+
+   How to try one:
+     1. Load this file AFTER shared/theme.css:
+        <link rel="stylesheet" href="../shared/theme-alternatives.css">
+     2. Add data-theme="mangrove" or data-theme="pearl" to the <html> tag.
+   To make one permanent, copy its block into the :root block of theme.css.
+   Compare all three side by side in preview/swatches.html.
+   ========================================================================== */
+
+/* Mangrove: sand background, deep mangrove green, ochre accent */
+[data-theme="mangrove"] {
+  --bg: #F3F1EA;
+  --surface: #FFFFFF;
+  --surface-2: #E6E8DD;
+  --ink: #13241C;
+  --ink-2: #4B5A52;
+  --line: #D3D5C6;
+  --line-strong: #6F7768;
+  --primary: #1D5A43;
+  --primary-hover: #154533;
+  --primary-soft: #E1EFE8;
+  --on-primary: #FFFFFF;
+  --accent: #8A5A00;
+  --accent-soft: #F7EDD6;
+  --mark-sea: #3F8A6A; --mark-land: #E2CFA4; --mark-rim: #13241C; --mark-beam: #FFFFFF; --mark-bloom: #D9622B; --mark-ring: #E2A33B; --mark-sat: #13241C;
+  --mark-dot: #E2A33B;
+  --info: #1F4E79;     --info-soft: #E3ECF5;
+  --success: #1D5A43;  --success-soft: #E1EFE8;
+  --warning: #7A4800;  --warning-soft: #FBF0D6;  --warning-line: #C98A1E;
+  --danger: #A1282E;   --danger-soft: #FAE6E6;
+  --neutral: #4B5A52;  --neutral-soft: #E9EAE2;
+  --focus: #8A5A00;
+}
+
+/* Pearl: cool pearl-grey background, navy, lagoon-teal accent */
+[data-theme="pearl"] {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #E4EAEE;
+  --ink: #0F1F2C;
+  --ink-2: #4A5866;
+  --line: #D2DBE2;
+  --line-strong: #6C7884;
+  --primary: #163C66;
+  --primary-hover: #0F2D4E;
+  --primary-soft: #E3EBF4;
+  --on-primary: #FFFFFF;
+  --accent: #0D6E66;
+  --accent-soft: #DFF1EF;
+  --mark-sea: #3E7CB6; --mark-land: #E2CFA4; --mark-rim: #0F1F2C; --mark-beam: #FFFFFF; --mark-bloom: #D9622B; --mark-ring: #E2A33B; --mark-sat: #0F1F2C;
+  --mark-dot: #3FB8AC;
+  --info: #163C66;     --info-soft: #E3EBF4;
+  --success: #17643F;  --success-soft: #E2F1E8;
+  --warning: #7A4800;  --warning-soft: #FBF0D6;  --warning-line: #C98A1E;
+  --danger: #A1282E;   --danger-soft: #FAE6E6;
+  --neutral: #4A5866;  --neutral-soft: #E8EDF1;
+  --focus: #0D6E66;
+}
