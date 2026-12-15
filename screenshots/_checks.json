@@ -1,0 +1,1215 @@
+{
+ "results": [
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "index_360x740"
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_real_ar_banner_360x740"
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_1_home_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_2_category_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3_photo_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3b_photo_added_360x740",
+   "captureAttr": false
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4_location_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4b_location_found_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_5_note_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_6_done_360x740",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_1_home_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_2_category_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3_photo_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3b_photo_added_360x740",
+   "captureAttr": false
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4_location_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4b_location_found_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_5_note_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "none"
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_6_done_360x740",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_1_reports_360x740"
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.1,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_2_requests_360x740"
+  },
+  {
+   "sw": 360,
+   "iw": 360,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.13,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_3_investigations_360x740"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "index_390x844"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_real_ar_banner_390x844"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_1_home_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_2_category_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3_photo_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3b_photo_added_390x844",
+   "captureAttr": false
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4_location_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4b_location_found_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_5_note_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_6_done_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_7_error_390x844",
+   "errText": "تعذر الإرسال. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.",
+   "errAfterToggle": "Could not send. Check your internet connection and try again.",
+   "langAfterToggle": "en"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 5.4,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_8_request_link_390x844",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_1_home_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_2_category_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3_photo_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3b_photo_added_390x844",
+   "captureAttr": false
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4_location_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4b_location_found_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_5_note_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "none"
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_6_done_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_7_error_390x844",
+   "errText": "Could not send. Check your internet connection and try again.",
+   "errAfterToggle": "تعذر الإرسال. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.",
+   "langAfterToggle": "ar"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 5.4,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_8_request_link_390x844",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_1_reports_390x844"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.1,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_2_requests_390x844"
+  },
+  {
+   "sw": 390,
+   "iw": 390,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.13,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_3_investigations_390x844"
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "index_412x915"
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_real_ar_banner_412x915"
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_1_home_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_2_category_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3_photo_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_3b_photo_added_412x915",
+   "captureAttr": false
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4_location_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_4b_location_found_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_5_note_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "ar",
+   "dir": "rtl",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_ar_6_done_412x915",
+   "leftover": {
+    "lang": "ar",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_1_home_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_2_category_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3_photo_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_3b_photo_added_412x915",
+   "captureAttr": false
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4_location_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_4b_location_found_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_5_note_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   },
+   "backArrow": {
+    "iconFirst": true,
+    "transform": "none"
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.68,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "citizen_en_6_done_412x915",
+   "leftover": {
+    "lang": "en",
+    "leftover": false,
+    "sample": null
+   }
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_1_reports_412x915"
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.1,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_2_requests_412x915"
+  },
+  {
+   "sw": 412,
+   "iw": 412,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.13,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_3_investigations_412x915"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "index_desktop_1280"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_1_reports_1280"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_1b_review_saved_1280",
+   "pillAfterSave": "Under review"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.1,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_2_request_created_1280",
+   "citizenLink": "http://127.0.0.1:8771/preview/citizen.html?req=CW-20261209-24.300N53.200E&lat=24.3&lon=53.2&date=2026-12-09",
+   "requestCount": 4
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.13,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_3_investigations_1280"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.13,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_3b_lab_guard_1280",
+   "guard": "A laboratory result is required to mark a bloom as confirmed."
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6.73,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_4_login_1280"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 6,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_desktop_5_signed_back_in_1280",
+   "signedIn": true
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 7.52,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "staff_real_not_connected_1280"
+  },
+  {
+   "sw": 1280,
+   "iw": 1280,
+   "lang": "en",
+   "dir": "ltr",
+   "contrastFails": [],
+   "minContrast": 5.09,
+   "smallTargets": [],
+   "smallInputs": [],
+   "arabicSpacing": [],
+   "name": "swatches_desktop_1280"
+  },
+  {
+   "name": "focus_check",
+   "focus": {
+    "el": null,
+    "outline": "solid 3px rgb(166, 63, 22)"
+   }
+  },
+  {
+   "name": "reduced_motion",
+   "transitionDuration": "0s"
+  }
+ ],
+ "console_errors": [
+  [
+   "citizen ar 390x844",
+   "[CoraNova] report not sent (insert): TypeError: Failed to fetch"
+  ],
+  [
+   "citizen en 390x844",
+   "[CoraNova] report not sent (insert): TypeError: Failed to fetch"
+  ]
+ ],
+ "blocked_external": [
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+  "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+  "https://fonts.googleapis.com/css2"
+ ]
+}
