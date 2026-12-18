@@ -37,7 +37,9 @@
       failed: 'تعذر الإرسال: ', km: 'كم', step: 'خطوة', of: 'من',
       errNetwork: 'تعذر الإرسال. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.',
       errPhoto: 'تعذر رفع الصورة. حاول مرة أخرى بعد قليل.',
-      errGeneric: 'تعذر الإرسال. حاول مرة أخرى بعد قليل.'
+      errGeneric: 'تعذر الإرسال. حاول مرة أخرى بعد قليل.',
+      smellQ: 'هل توجد رائحة؟ (اختياري)', smellHint: 'الرائحة قد تكون من أولى علامات تغيّر المياه.',
+      smell_none: 'لا توجد رائحة', smell_fishy: 'رائحة سمك', smell_rotten_egg: 'رائحة بيض فاسد', smell_musty: 'رائحة عفن أو تراب', smell_chemical: 'رائحة كيميائية أو نفطية'
     },
     en: {
       dir: 'ltr', brand: 'Report to Protect', sub: 'CoraNova', lang: 'العربية', langAria: 'التبديل إلى العربية', otherLang: 'ar',
@@ -57,9 +59,12 @@
       failed: 'Could not send: ', km: 'km', step: 'Step', of: 'of',
       errNetwork: 'Could not send. Check your internet connection and try again.',
       errPhoto: 'The photo could not be uploaded. Please try again in a moment.',
-      errGeneric: 'Could not send. Please try again in a moment.'
+      errGeneric: 'Could not send. Please try again in a moment.',
+      smellQ: 'Is there a smell? (optional)', smellHint: 'A smell can be one of the first signs that the water is changing.',
+      smell_none: 'No smell', smell_fishy: 'Fishy', smell_rotten_egg: 'Rotten egg', smell_musty: 'Musty or earthy', smell_chemical: 'Chemical or oil'
     }
   };
+  var ODOURS = ['none', 'fishy', 'rotten_egg', 'musty', 'chemical'];   // matches the reports.odour check in supabase/feedback_update.sql
   var CATS = [['water_colour', 'water_colour'], ['dead_fish', 'dead_fish'], ['marine_animal', 'marine_animal'], ['oil_tar', 'oil_tar'], ['litter', 'litter'], ['other', 'other']];
 
   // Language: saved choice, default Arabic
@@ -69,7 +74,7 @@
   }
   function saveLang(l) { try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private mode: ignore */ } }
 
-  var st = { lang: savedLang(), screen: 'home', category: null, photoBlob: null, photoUrl: null, pos: null, locError: null, note: '', error: null, busy: false };
+  var st = { lang: savedLang(), screen: 'home', category: null, photoBlob: null, photoUrl: null, pos: null, locError: null, note: '', odour: null, error: null, busy: false };
   var app = document.getElementById('app');
   var lastScreen = null, lastAction = null;
   function t(k) { return T[st.lang][k]; }
@@ -145,7 +150,12 @@
     }
     if (st.screen === 'note') {
       h += backBtn('location') + steps(4) + '<h2 tabindex="-1"><label for="note">' + t('note') + '</label></h2>' +
-        '<textarea id="note" maxlength="1000" placeholder="' + t('notePh') + '">' + esc(st.note) + '</textarea>' + err + '<div class="spacer"></div>' +
+        '<textarea id="note" maxlength="1000" placeholder="' + t('notePh') + '">' + esc(st.note) + '</textarea>' +
+        '<fieldset class="smell"><legend>' + t('smellQ') + '</legend><p class="muted smell-hint">' + t('smellHint') + '</p><div class="chips">' +
+        ODOURS.map(function (o) {
+          var on = st.odour === o;
+          return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-a="odour:' + o + '" aria-pressed="' + on + '">' + (on ? ic('check') : '') + '<span>' + t('smell_' + o) + '</span></button>';
+        }).join('') + '</div></fieldset>' + err + '<div class="spacer"></div>' +
         '<button type="button" class="btn" data-a="send"' + (st.busy ? ' disabled' : '') + '>' + ic('send', 'icon--dir') + '<span>' + (st.busy ? t('sending') : t('send')) + '</span></button>';
     }
     if (st.screen === 'done') {
@@ -162,6 +172,8 @@
     // Focus: after a language switch keep focus on the switch; after a screen change move it to the heading
     if (lastAction === 'lang') {
       var lb = app.querySelector('[data-a="lang"]'); if (lb) lb.focus();
+    } else if (lastAction && lastAction.indexOf('odour:') === 0) {
+      var ob = app.querySelector('[data-a="' + lastAction + '"]'); if (ob) ob.focus();
     } else if (lastScreen !== null && lastScreen !== st.screen) {
       var hd = app.querySelector('h1[tabindex], h2[tabindex]'); if (hd) hd.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -222,7 +234,10 @@
         lat: st.pos ? st.pos.lat : null, lon: st.pos ? st.pos.lon : null, accuracy_m: st.pos ? st.pos.acc : null,
         photo_path: path, request_id: request ? request.id : null, lang: st.lang
       };
+      if (st.odour) row.odour = st.odour;
       var ins = await sb.from('reports').insert(row);   // no .select(): citizens cannot read reports back
+      // Database not updated yet (supabase/feedback_update.sql not run): send the report without the smell
+      if (ins.error && row.odour && /odour/i.test(ins.error.message || '')) { delete row.odour; ins = await sb.from('reports').insert(row); }
       if (ins.error) throw ins.error;
       st.busy = false; st.screen = 'done'; render();
     } catch (e) {
@@ -240,10 +255,11 @@
     if (a === 'lang') { st.lang = st.lang === 'ar' ? 'en' : 'ar'; saveLang(st.lang); lastAction = 'lang'; }
     else if (a.indexOf('go:') === 0) { st.screen = a.slice(3); st.error = null; }
     else if (a.indexOf('cat:') === 0) { st.category = a.slice(4); st.screen = 'photo'; }
+    else if (a.indexOf('odour:') === 0) { st.odour = st.odour === a.slice(6) ? null : a.slice(6); lastAction = a; }
     else if (a === 'pick') { document.getElementById('file').click(); return; }
     else if (a === 'loc') { getLocation(); return; }
     else if (a === 'send') { send(); return; }
-    else if (a === 'reset') { st = { lang: st.lang, screen: 'home', category: null, photoBlob: null, photoUrl: null, pos: null, locError: null, note: '', error: null, busy: false }; }
+    else if (a === 'reset') { st = { lang: st.lang, screen: 'home', category: null, photoBlob: null, photoUrl: null, pos: null, locError: null, note: '', odour: null, error: null, busy: false }; }
     render();
   });
 

@@ -129,3 +129,17 @@
 @media (min-width: 560px) {
   .app { padding-top: 32px; }
 }
+
+/* ---------- Smell question (Dec 2026, from tester feedback) ---------- */
+.smell { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
+.smell legend { font-weight: 700; color: var(--ink); padding: 0; margin-bottom: 2px; }
+.smell-hint { margin: 0 0 10px; font-size: var(--fs-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 16px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 0.9375rem; cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); }
+.chip.sel { border: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; padding: 0 15px; }
+.chip .icon { width: 16px; height: 16px; }
