@@ -1,5 +1,5 @@
 """
-CoastWatch – INDICATIVE surface-drift scenario (exploratory, not an operational forecast).
+CoraNova – INDICATIVE surface-drift scenario (exploratory, not an operational forecast).
 
 Moves particles seeded inside each anomaly polygon with real Copernicus Marine daily surface
 currents (from fetch_currents_cmems.py) plus an optional wind-drift term, and writes where

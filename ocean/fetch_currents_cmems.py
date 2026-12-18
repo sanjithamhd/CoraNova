@@ -1,5 +1,5 @@
 """
-CoastWatch – fetch real surface currents for the Mirfa–Marawah region from Copernicus Marine.
+CoraNova – fetch real surface currents for the Mirfa–Marawah region from Copernicus Marine.
 
 Why this script exists: Google Earth Engine has no live surface-current data
 (HYCOM ended in Sept 2024; the Copernicus Marine physics dataset in Earth Engine has no uo/vo bands).
@@ -19,7 +19,7 @@ Run:
 Outputs (in ./out):
     currents.nc                     raw NetCDF subset
     currents_points.csv             lon, lat, time_ms, date, u, v, speed  (upload to Earth Engine as a table asset,
-                                    then set CONFIG.CURRENTS_ASSET in coastwatch_lib.js)
+                                    then set CONFIG.CURRENTS_ASSET in coranova_lib.js)
 """
 import argparse
 import os
