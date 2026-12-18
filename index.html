@@ -1,288 +1,475 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CoraNova · From Space to Shore</title>
-  <meta name="description" content="CoraNova: a satellite early-warning prototype for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra, UAE. Tatweer Hackathon Edition 2, Track 1: Environment.">
-  <meta name="theme-color" content="#F6F1E7">
+  <title>CoraNova · From Space to Shore · Al Dhafra, UAE</title>
+  <meta name="description" content="CoraNova is an early-warning system for harmful algal blooms on the Mirfa–Marawah coast of Al Dhafra, Abu Dhabi. It uses satellite observations to find unusual changes in coastal water and helps scientists and rangers decide where to check. Team Anthos Terra, Tatweer Hackathon Edition 2.">
+  <meta name="theme-color" content="#0A4A75">
   <meta property="og:title" content="CoraNova · From Space to Shore">
-  <meta property="og:description" content="Satellite early warning for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra. Prototype.">
+  <meta property="og:description" content="Satellite early warning of harmful algal blooms along the Mirfa–Marawah coastline, Al Dhafra, UAE.">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial-View-of-Bu-Tinah-Island.jpg?width=1200">
   <link rel="icon" href="shared/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="shared/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="shared/theme.css">
-  <style>
-    .page { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
-
-    /* ---------- Header: the only place the logo and name appear ---------- */
-    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 0 14px; border-bottom: 1px solid var(--line); }
-    .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); font-size: 1.25rem; }
-    .logo:hover { color: var(--ink); }
-    .logo .cn-mark { width: 40px; height: 40px; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-btn {
-      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px;
-      border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface);
-      color: var(--primary); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
-    }
-    .lang-btn:hover { background: var(--primary-soft); }
-
-    /* ---------- Hero: story on one side, the product on the other ---------- */
-    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding: 48px 0 40px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primary); margin: 0 0 14px; }
-    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); flex: none; }
-    .hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
-    [dir="rtl"] .hero h1 { line-height: 1.35; letter-spacing: 0; }
-    .hero h1 .place { color: var(--primary); }
-    .hero .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--ink-2); max-width: 34em; margin: 0 0 26px; }
-    .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn-lg { min-height: 56px; padding: 12px 24px; font-size: 1.0625rem; }
-    .text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; font-weight: 600; }
-    .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink-2); font-size: .9375rem; }
-    .trust li { display: inline-flex; align-items: center; gap: 6px; }
-    .trust .icon { color: var(--success); }
-
-    /* Product picture: an example alert on a map of the coast */
-    .showcase { position: relative; margin: 0 0 30px; }
-    .map { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
-    .map .sea { fill: #2F7DB0; } .map .shallow { fill: #4A93C2; } .map .sand { fill: #E2CFA4; } .map .shore { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-opacity: .85; }
-    .map .bloom { fill: #D9622B; } .map .ring { fill: none; stroke: #E2A33B; stroke-width: 3; stroke-dasharray: 7 6; }
-    .map .beam { fill: #FFFFFF; fill-opacity: .2; } .map .sat { fill: #10222E; } .map .dot { fill: #E2A33B; }
-    .alert-card {
-      position: absolute; inset-inline-end: -18px; bottom: -30px; width: min(300px, 78%);
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; padding: 16px;
-      box-shadow: 0 8px 24px rgba(16, 34, 46, .12);
-    }
-    .alert-card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .alert-card .kicker { font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
-    .alert-card h3 { font-size: 1.0625rem; margin: 0 0 2px; }
-    .alert-card .where { font-size: .9375rem; color: var(--ink-2); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
-    .alert-card .ask { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .9375rem; }
-    .showcase figcaption { padding-inline-end: 300px; margin-top: 10px; font-size: .875rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
-
-    /* ---------- Sections below the hero ---------- */
-    .section { padding: 28px 0 8px; }
-    .section-title { font-size: 1.375rem; margin: 0 0 14px; }
-    .entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .entry {
-      display: flex; flex-direction: column; gap: 10px;
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
-      padding: 22px; color: var(--ink); text-decoration: none;
-      transition: border-color .15s ease, box-shadow .15s ease;
-    }
-    .entry:hover { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); color: var(--ink); }
-    .entry-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
-    .entry-icon .icon { width: 28px; height: 28px; }
-    .entry-who { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin: 0; }
-    .entry h3 { font-size: 1.25rem; margin: 0; }
-    .entry p { margin: 0; color: var(--ink-2); }
-    .entry-go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--primary); }
-    .entry-note { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--ink-2); }
-    /* Earth Engine card: while its href is still "#", show it as "link coming soon" (pure CSS) */
-    .entry .soon { display: none; }
-    .entry[href="#"] { border-style: dashed; background: var(--surface-2); cursor: default; }
-    .entry[href="#"]:hover { border-color: var(--line-strong); box-shadow: none; }
-    .entry[href="#"] .soon { display: inline-flex; }
-    .entry[href="#"] .entry-go { display: none; }
-    .entry[href="#"] .entry-icon { background: var(--surface); }
-
-    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .steps li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
-    .step-n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 700; }
-    .steps b { display: block; margin-bottom: 2px; }
-    .steps .step-text { color: var(--ink-2); }
-
-    .note { margin-top: 28px; }
-    .site-footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-sm); }
-    .site-footer p { margin: 0 0 6px; }
-
-    @media (max-width: 960px) {
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 0 24px; }
-      .alert-card { position: relative; inset: auto; width: auto; margin-top: -48px; margin-inline: 14px; }
-      .showcase figcaption { padding-inline-end: 0; }
-      .showcase { margin-bottom: 0; }
-    }
-    @media (max-width: 860px) { .entries, .steps { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 420px) {
-      .header-actions .pill { display: none; }
-      .btn-lg { width: 100%; }
-    }
-  </style>
+  <link rel="preconnect" href="https://commons.wikimedia.org">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="shared/home.css">
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <a class="logo" href="./" aria-label="CoraNova home">
-        <svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="cn-mark-se" cx="32" cy="39" r="22"/><path class="cn-mark-la" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65A22 22 0 0 1 10.33 42.8z"/><path class="cn-mark-co" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65"/><path class="cn-mark-cn" d="M33 18h2.93l-2.23 25H19.3z"/><path class="cn-mark-bm" d="M33 18L19.6 42.6M35.93 18L33.5 42.6"/><path class="cn-mark-bl" transform="translate(.5 1.8)" d="M20.6 41.8c.4-1.6 2.6-2.4 4.6-1.8 1.4-.9 3.8-.6 4.6.7 1.6.3 2 2 .6 2.8-.8 1.4-3.2 1.6-4.6.9-1.6.8-4 .5-4.8-.6-.6-.4-.6-1.4-.4-2z"/><ellipse class="cn-mark-rg" cx="26.5" cy="43.4" rx="7.6" ry="3.2"/><circle class="cn-mark-ri" cx="32" cy="39" r="22"/><g transform="translate(35 8.5) rotate(-30) scale(.85) translate(-39.4 -10)"><rect class="cn-mark-sa" x="35.9" y="6.5" width="7" height="7" rx="1.2"/><rect class="cn-mark-sa" x="23.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="45.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="33" y="9.2" width="3.2" height="1.6"/><rect class="cn-mark-sa" x="42.6" y="9.2" width="3.2" height="1.6"/><circle class="cn-mark-dt" cx="39.4" cy="10" r="1.7"/></g></svg>
-        <span class="wordmark">Cora<span class="wordmark-accent">Nova</span></span>
-      </a>
-      <div class="header-actions">
-        <span class="pill" data-tone="warning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="prototype">Prototype</span></span>
-        <button type="button" class="lang-btn" id="lang-btn" lang="ar" aria-label="التبديل إلى العربية"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label">العربية</span></button>
-      </div>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-text">
-          <p class="eyebrow"><span data-i18n="eyebrow">From Space to Shore</span></p>
-          <h1 id="hero-title" data-i18n-html="h1">Early warning for harmful algal blooms on the <span class="place">Mirfa–Marawah coast</span></h1>
-          <p class="lead" data-i18n="lead">Satellites check the water every few days. When its colour changes, CoraNova alerts rangers and asks people on the shore to take a look.</p>
-          <div class="ctas">
-            <a class="btn btn-lg" href="citizen/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="ctaReport">Report something in the sea</span></a>
-            <a class="btn secondary btn-lg" href="staff/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-i18n="ctaStaff">Staff sign-in</span></a>
-            <a class="text-link" href="#how"><span data-i18n="ctaHow">How it works</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
-          </div>
-          <ul class="trust">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n="trust1">Free, no sign-up to report</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n="trust2">Arabic and English</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><span data-i18n-html="trust3">Built on <bdi dir="ltr">Copernicus Sentinel-2</bdi> satellite data</span></li>
-          </ul>
-        </div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="CoraNova, back to the top"><svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="cn-mark-se" cx="32" cy="39" r="22"/><path class="cn-mark-la" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65A22 22 0 0 1 10.33 42.8z"/><path class="cn-mark-co" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65"/><path class="cn-mark-cn" d="M33 18h2.93l-2.23 25H19.3z"/><path class="cn-mark-bm" d="M33 18L19.6 42.6M35.93 18L33.5 42.6"/><path class="cn-mark-bl" transform="translate(.5 1.8)" d="M20.6 41.8c.4-1.6 2.6-2.4 4.6-1.8 1.4-.9 3.8-.6 4.6.7 1.6.3 2 2 .6 2.8-.8 1.4-3.2 1.6-4.6.9-1.6.8-4 .5-4.8-.6-.6-.4-.6-1.4-.4-2z"/><ellipse class="cn-mark-rg" cx="26.5" cy="43.4" rx="7.6" ry="3.2"/><circle class="cn-mark-ri" cx="32" cy="39" r="22"/><g transform="translate(35 8.5) rotate(-30) scale(.85) translate(-39.4 -10)"><rect class="cn-mark-sa" x="35.9" y="6.5" width="7" height="7" rx="1.2"/><rect class="cn-mark-sa" x="23.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="45.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="33" y="9.2" width="3.2" height="1.6"/><rect class="cn-mark-sa" x="42.6" y="9.2" width="3.2" height="1.6"/><circle class="cn-mark-dt" cx="39.4" cy="10" r="1.7"/></g></svg>
+<span class="brand-word">Cora<span>Nova</span></span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#top" data-spy="top">Home</a>
+      <a href="#challenge" data-spy="challenge">The Challenge</a>
+      <a href="#how" data-spy="how">How It Works</a>
+      <a href="#coast" data-spy="coast">Our Coast</a>
+      <a href="#about" data-spy="about">About Us</a>
+      <a class="nav-cta" href="platform/">Explore Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><i></i><i></i><i></i></button>
+  </div>
+</header>
 
-        <figure class="showcase">
-          <svg class="map" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
-            <rect class="sea" width="520" height="400"/>
-            <path class="shallow" d="M22 50c30-24 82-22 102 4 18 22-6 50-40 52-40 2-90-24-62-56zM382 196c30-14 76-6 86 16 10 24-26 40-62 36-32-4-54-34-24-52z"/>
-            <path class="sand" d="M52 60c18-12 46-10 56 4 8 13-8 27-29 27-24 0-43-19-27-31zM410 206c14-7 37-4 42 7 5 12-12 19-28 18-16-2-27-16-14-25z"/>
-            <path class="sand" d="M0 300c48-14 92 4 136 14s92 2 132-18 86-26 130-10 82 20 122 10V400H0z"/>
-            <path class="shore" d="M0 300c48-14 92 4 136 14s92 2 132-18 86-26 130-10 82 20 122 10"/>
-            <path class="beam" d="M398 66l18 10-152 106h-58z"/>
-            <path class="bloom" transform="translate(-50 -70)" d="M232 236c6-16 26-22 42-16 12-8 32-4 38 8 14 4 18 18 8 28-2 14-20 20-34 14-12 8-32 6-38-6-14-4-22-16-16-28z"/>
-            <ellipse class="ring" cx="226" cy="172" rx="70" ry="34"/>
-            <g transform="translate(404 66) rotate(-30)">
-              <rect class="sat" x="-11" y="-11" width="22" height="22" rx="4"/>
-              <rect class="sat" x="-50" y="-8" width="32" height="16" rx="3"/><rect class="sat" x="18" y="-8" width="32" height="16" rx="3"/>
-              <rect class="sat" x="-19" y="-3" width="9" height="6"/><rect class="sat" x="10" y="-3" width="9" height="6"/>
-              <circle class="dot" r="5"/>
-            </g>
-          </svg>
-          <div class="alert-card" aria-label="Example alert">
-            <div class="row"><span class="kicker" data-i18n="cardKicker">Example alert</span><span class="pill" data-tone="warning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="cardStatus">Under review</span></span></div>
-            <h3 data-i18n="cardTitle">Water colour change</h3>
-            <p class="where"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="cardWhere">Off Mirfa · Al Dhafra</span></p>
-            <div class="ask"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="cardAsk">Satellite asks you: send a photo</span></div>
-          </div>
-          <figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7h.01"/></svg><span data-i18n="caption">Illustration of how an alert looks. Not live data.</span></figcaption>
-        </figure>
-      </section>
+<main id="main">
 
-      <section class="section" aria-labelledby="go-title">
-        <h2 id="go-title" class="section-title" data-i18n="goTitle">Choose where to go</h2>
-        <div class="entries">
-          <a class="entry" href="citizen/">
-            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
-            <p class="entry-who" data-i18n="c1who">For citizens, fishermen and beach visitors</p>
-            <h3 data-i18n="c1title">Report to Protect</h3>
-            <p data-i18n="c1text">Report unusual water, dead fish, oil or litter from your phone in under a minute. Arabic first, no sign-up.</p>
-            <span class="entry-go"><span data-i18n="c1go">Open the reporting page</span><svg class="icon icon--dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-          </a>
+<!-- 1 · HERO: what CoraNova is -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <figure class="hero-media" data-parallax="0.22">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial-View-of-Bu-Tinah-Island.jpg?width=2400" alt="Aerial photograph of Bu Tinah island, off the western coast of Abu Dhabi, Al Dhafra" decoding="async" fetchpriority="high" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/ISS039-E-1986_-_View_of_United_Arab_Emirates_(cropped_to_Abu_al_Abyad).jpg?width=2400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+  </figure>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="water-light" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero-in wrap">
+    <p class="eyebrow light">Al Dhafra · Abu Dhabi · United Arab Emirates</p>
+    <h1 id="hero-title">From Space to Shore.</h1>
+    <p class="hero-sub">Watching over the waters of Al Dhafra.</p>
+    <p class="hero-lead">An early-warning system using satellite observations to identify unusual changes in coastal water and help protect the Mirfa–Marawah coastline.</p>
+    <div class="actions">
+      <a class="btn btn-sand btn-lg" href="#platform">Explore the Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line light" href="#how">Discover How It Works</a>
+    </div>
+  </div>
+  <p class="photo-credit light hero-credit">Bu Tinah, Marawah Marine Biosphere Reserve · Photo: Aenaon, Wikimedia Commons</p>
+  <svg class="wave-edge" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w1" d="M0 70 C 240 30 480 110 720 70 S 1200 30 1440 70 S 1920 110 2160 70 S 2640 30 2880 70 V120 H0 Z"/><path class="w2" d="M0 86 C 240 56 480 116 720 86 S 1200 56 1440 86 S 1920 116 2160 86 S 2640 56 2880 86 V120 H0 Z"/></svg>
+</section>
 
-          <a class="entry" href="staff/">
-            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg></span>
-            <p class="entry-who" data-i18n="c2who">For rangers and scientists</p>
-            <h3 data-i18n="c2title">Investigations</h3>
-            <p data-i18n="c2text">Review citizen reports, send “Satellite asks you” requests with a QR code, and track field investigations.</p>
-            <span class="entry-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span data-i18n="c2note">Staff sign-in required</span></span>
-            <span class="entry-go"><span data-i18n="c2go">Open investigations</span><svg class="icon icon--dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-          </a>
+<!-- 2 · THE CHALLENGE -->
+<section class="challenge" id="challenge" aria-labelledby="challenge-title">
+  <div class="wrap challenge-head">
+    <div>
+      <p class="eyebrow">The Challenge</p>
+      <h2 id="challenge-title" class="display">An Invisible Threat Beneath the Surface.</h2>
+    </div>
+    <p class="lead">Harmful algal blooms are sudden surges of microscopic algae. Some turn the water green, brown or red; many begin unseen. On this coast, the same water feeds seagrass meadows and a desalination plant.</p>
+  </div>
+  <div class="split wrap">
+    <figure class="split-card reveal-img">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coral_Reefs_in_the_Persian_Gulf.jpg?width=1400" alt="Landsat satellite image of pale green coral reefs fringing the shoreline and islands of the United Arab Emirates" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/ISS039-E-1986_-_View_of_United_Arab_Emirates_(cropped_to_Abu_al_Abyad).jpg?width=1400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+      <figcaption><b>Clear water.</b> Coral reefs fringe the UAE’s shore and islands · Landsat 7, NASA (public domain)</figcaption>
+    </figure>
+    <figure class="split-card reveal-img">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blooms,_Sediment,_and_Contrails_over_the_Persian_Gulf_(MODIS).jpg?width=1400" alt="MODIS satellite image of algal blooms and sediment swirling in the Persian Gulf" decoding="async" loading="lazy" data-fallback="shared/assets/photos/coranova-console-detection.jpg" referrerpolicy="no-referrer">
+      <figcaption><b>Changed water.</b> Blooms and sediment swirl across the Gulf · MODIS, NASA (public domain)</figcaption>
+    </figure>
+  </div>
+  <div class="threats wrap">
+    <div class="threat reveal"><span>01</span><h3>Marine life</h3><p>As a bloom dies and bacteria break it down, oxygen in the water can fall, threatening fish and other animals.</p></div>
+    <div class="threat reveal"><span>02</span><h3>Seagrass</h3><p>Cloudy, discoloured water blocks the sunlight that seagrass meadows, and the dugongs that graze them, depend on.</p></div>
+    <div class="threat reveal"><span>03</span><h3>Water quality</h3><p>Some bloom species release toxins; others change the colour, smell and chemistry of coastal water.</p></div>
+    <div class="threat reveal"><span>04</span><h3>Desalination</h3><p>Blooms can clog seawater intakes and filters, putting pressure on plants that supply drinking water.</p></div>
+  </div>
+</section>
 
-          <!-- Earth Engine App link: replace href="#" with the published Earth Engine App URL
-               (ask the Earth Engine lead for it). As long as href is "#", this card is styled
-               as "Link coming soon" automatically. Example:
-               <a class="entry" id="ee" href="https://YOUR-PROJECT.projects.earthengine.app/view/YOUR-APP"> -->
-          <a class="entry" id="ee" href="https://coranova.projects.earthengine.app/view/coranova" target="_blank" rel="noopener">
-            <span class="entry-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 11.5l3-3 4 4-3 3z"/><path d="M10 10L6.5 6.5M14 14l3.5 3.5"/><path d="M4 9l2.5-2.5L4 4 1.5 6.5zM20 15l2.5 2.5L20 20l-2.5-2.5z"/><path d="M14.5 20.5a5 5 0 0 0 6-6"/></svg></span>
-            <p class="entry-who" data-i18n="c3who">For scientists</p>
-            <h3 data-i18n="c3title">Satellite console</h3>
-            <p data-i18n="c3text">Explore Sentinel-2 water-colour anomalies on real satellite data in Google Earth Engine, with the reason behind each priority.</p>
-            <span class="soon pill" data-tone="neutral"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="c3soon">Link coming soon</span></span>
-            <span class="entry-go"><span data-i18n="c3go">Open the console</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
-          </a>
-        </div>
-      </section>
+<!-- 3 · THE MONITORING GAP -->
+<section class="gap" id="gap" aria-labelledby="gap-title">
+  <div class="wrap gap-in">
+    <div class="gap-text">
+      <p class="eyebrow light">The Monitoring Gap</p>
+      <h2 id="gap-title" class="display small light">A large sea, checked at a few points.</h2>
+      <p class="lead light">Buoys and boat sampling are accurate, but only where and when they are taken. Between them, a bloom can start, spread and fade without anyone seeing it.</p>
+    </div>
+    <dl class="stats-in">
+      <div class="stat reveal"><dt class="num">4,255 <small>km²</small></dt><dd>Marawah Marine Biosphere Reserve</dd></div>
+      <div class="stat reveal"><dt class="num">2</dt><dd>monitoring buoys, referenced in our project research</dd></div>
+      <div class="stat reveal"><dt class="num">4</dt><dd>sampling visits a year at Mirfa, referenced in our project research</dd></div>
+      <div class="stat reveal"><dt class="num">23</dt><dd>algal bloom incidents in Abu Dhabi in 2023, compared with 19 in 2021</dd></div>
+    </dl>
+  </div>
+  <p class="wrap stats-src">Sources: Protected Planet (WDPA) and Visit Abu Dhabi for the reserve area; <a href="https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/Resources-and-Materials/MWQ-ANNUAL-REPORT-2024-EN.pdf" target="_blank" rel="noopener">Environment Agency – Abu Dhabi, Marine Water Quality Annual Report 2024</a> for bloom incidents. Buoy and visit figures come from our project research and have not been independently validated.</p>
+</section>
 
-      <section class="section" id="how" aria-labelledby="how-title">
-        <h2 id="how-title" class="section-title" data-i18n="howTitle">How it works</h2>
-        <ol class="steps">
-          <li><span class="step-n" aria-hidden="true">1</span><div><b data-i18n="s1t">Detect</b><span class="step-text" data-i18n="s1">Each new Sentinel-2 image is compared with the same spot’s own seasonal history.</span></div></li>
-          <li><span class="step-n" aria-hidden="true">2</span><div><b data-i18n="s2t">Verify</b><span class="step-text" data-i18n="s2">Clouds, tide and image artefacts are filtered out, and the next satellite pass is checked.</span></div></li>
-          <li><span class="step-n" aria-hidden="true">3</span><div><b data-i18n="s3t">Act</b><span class="step-text" data-i18n="s3">People on the shore send photos, and staff review them and investigate in the field.</span></div></li>
-        </ol>
-      </section>
-
-      <div class="alert alert--info note" role="note">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7h.01"/></svg>
-        <p data-i18n-html="note"><b>This is a prototype.</b> A satellite signal or a citizen report is supporting evidence only. A harmful algal bloom can only be confirmed by a laboratory test.</p>
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <p data-i18n="foot1">Tatweer Hackathon Edition 2 · Track 1: Environment</p>
-      <p data-i18n="foot2">Built on public data, including Copernicus Sentinel-2 (ESA). Full credits in the project README.</p>
-    </footer>
+<!-- 4 + 5 · OUR SOLUTION and HOW IT WORKS -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap how-head">
+    <div>
+      <p class="eyebrow light">Our Solution</p>
+      <h2 id="how-title" class="display light">Seeing What the Shoreline Cannot.</h2>
+    </div>
+    <p class="lead light">CoraNova compares every new Sentinel-2 image of the coast with five years of history for the same spot and season. Where the water looks unusual, it shows the evidence and helps people decide where to look first.</p>
   </div>
 
-  <script>
-    /* Home page language switch (English default here; the choice is shared with the citizen page).
-       Arabic strings are new and should be checked by a native speaker. */
-    (function () {
-      'use strict';
-      var AR = {
-        prototype: 'نموذج أولي',
-        eyebrow: 'من الفضاء إلى الشاطئ',
-        h1: 'إنذار مبكر لازدهار الطحالب الضارة على <span class="place">ساحل المرفأ ومروح</span>',
-        lead: 'تفحص الأقمار الصناعية المياه كل بضعة أيام. وعندما يتغير لونها، ينبّه كورا نوفا الحراس ويطلب من رواد الشاطئ إلقاء نظرة.',
-        ctaReport: 'أبلغ عن شيء في البحر', ctaStaff: 'دخول الموظفين', ctaHow: 'كيف يعمل',
-        trust1: 'مجاني، بلا تسجيل للإبلاغ', trust2: 'بالعربية والإنجليزية',
-        trust3: 'مبني على بيانات القمر الصناعي <bdi dir="ltr">Copernicus Sentinel-2</bdi>',
-        cardKicker: 'مثال على تنبيه', cardStatus: 'قيد المراجعة', cardTitle: 'تغيّر في لون المياه', cardWhere: 'قبالة المرفأ · الظفرة',
-        cardAsk: 'القمر الصناعي يسألك: أرسل صورة', caption: 'رسم توضيحي لشكل التنبيه، وليس بيانات حية.',
-        goTitle: 'اختر وجهتك',
-        c1who: 'للمواطنين والصيادين وزوار الشاطئ', c1title: 'أبلغ لتحمي',
-        c1text: 'أبلغ عن مياه غير عادية أو أسماك نافقة أو نفط أو نفايات من هاتفك في أقل من دقيقة. بالعربية أولاً ودون تسجيل.', c1go: 'افتح صفحة البلاغات',
-        c2who: 'للحراس والعلماء', c2title: 'التحقيقات',
-        c2text: 'راجع بلاغات المواطنين، وأرسل طلبات «القمر الصناعي يسألك» برمز QR، وتابع التحقيقات الميدانية.', c2note: 'يتطلب دخول الموظفين', c2go: 'افتح التحقيقات',
-        c3who: 'للعلماء', c3title: 'منصة الأقمار الصناعية',
-        c3text: 'استكشف تغيرات لون المياه من بيانات Sentinel-2 الحقيقية على Google Earth Engine، مع سبب كل أولوية.', c3soon: 'الرابط قريباً', c3go: 'افتح المنصة',
-        howTitle: 'كيف يعمل',
-        s1t: 'الرصد', s1: 'تُقارن كل صورة جديدة من Sentinel-2 بتاريخ الموقع نفسه في الموسم ذاته.',
-        s2t: 'التحقق', s2: 'تُستبعد الغيوم والمد وأخطاء الصور، ويُراجع مرور القمر الصناعي التالي.',
-        s3t: 'الاستجابة', s3: 'يرسل رواد الشاطئ الصور، ويراجعها الفريق ويحقق ميدانياً.',
-        note: '<b>هذا نموذج أولي.</b> إشارة القمر الصناعي أو بلاغ المواطن دليل مساعد فقط. لا يمكن تأكيد ازدهار الطحالب الضارة إلا بفحص مخبري.',
-        foot1: 'هاكاثون تطوير، النسخة الثانية · المسار الأول: البيئة',
-        foot2: 'مبني على بيانات عامة، منها Copernicus Sentinel-2 (وكالة الفضاء الأوروبية). المصادر كاملة في ملف README.',
-        title: 'كورا نوفا · من الفضاء إلى الشاطئ', btnLabel: 'English', btnAria: 'Switch to English', btnLang: 'en', cardAria: 'مثال على تنبيه'
-      };
-      var EN = { title: document.title, btnLabel: 'العربية', btnAria: 'التبديل إلى العربية', btnLang: 'ar', cardAria: 'Example alert' };
-      var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html]');
-      Array.prototype.forEach.call(nodes, function (n) {
-        var k = n.getAttribute('data-i18n') || n.getAttribute('data-i18n-html');
-        EN[k] = n.getAttribute('data-i18n') ? n.textContent : n.innerHTML;
-      });
-      var KEY = 'coranova.lang', btn = document.getElementById('lang-btn'), label = document.getElementById('lang-label');
-      function apply(lang) {
-        var T = lang === 'ar' ? AR : EN;
-        document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        Array.prototype.forEach.call(nodes, function (n) {
-          var k = n.getAttribute('data-i18n') || n.getAttribute('data-i18n-html');
-          if (T[k] === undefined) return;
-          if (n.getAttribute('data-i18n')) n.textContent = T[k]; else n.innerHTML = T[k];
-        });
-        document.title = T.title; label.textContent = T.btnLabel; btn.setAttribute('aria-label', T.btnAria); btn.setAttribute('lang', T.btnLang);
-        document.querySelector('.alert-card').setAttribute('aria-label', T.cardAria);
-      }
-      var lang = 'en';
-      try { var v = localStorage.getItem(KEY); if (v === 'ar' || v === 'en') lang = v; } catch (e) { /* ignore */ }
-      if (lang === 'ar') apply('ar');
-      btn.addEventListener('click', function () {
-        lang = lang === 'ar' ? 'en' : 'ar'; apply(lang);
-        try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
-      });
-    })();
-  </script>
+  <div class="wrap orbit">
+    <div class="orbit-text">
+      <p class="eyebrow light">Satellite intelligence · Al Dhafra, UAE</p>
+      <h3 class="orbit-title">One Coastline. A View From Space.</h3>
+      <p>By observing changes across the Mirfa–Marawah coastline, CoraNova helps identify unusual water patterns and direct attention towards locations that may require investigation.</p>
+      <ul class="orbit-facts">
+        <li><b>Sentinel-2</b><span>free European satellite images, 10–20 m detail, a new view every few days</span></li>
+        <li><b>2021–2025</b><span>the history each new image is compared with</span></li>
+        <li><b>Google Earth Engine</b><span>where the comparison runs</span></li>
+      </ul>
+    </div>
+    <figure class="earth" id="earth">
+      <canvas aria-hidden="true"></canvas>
+      <img class="earth-still" src="shared/assets/earth-still.png" alt="Illustration: a satellite crossing the Arabian Gulf, its beam over the Mirfa–Marawah coast of Al Dhafra" loading="lazy" decoding="async">
+      <figcaption>Illustration of the idea, not live satellite tracking.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap walk" id="walk">
+    <div class="walk-tabs" role="tablist" aria-label="How CoraNova works">
+      <button type="button" role="tab" id="tab-see" aria-controls="panel-see" aria-selected="true"><span>01</span>See</button>
+      <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1"><span>02</span>Check</button>
+      <button type="button" role="tab" id="tab-act" aria-controls="panel-act" aria-selected="false" tabindex="-1"><span>03</span>Act</button>
+    </div>
+    <div class="walk-panels">
+      <div class="walk-panel" role="tabpanel" id="panel-see" aria-labelledby="tab-see">
+        <div class="walk-text">
+          <h3>See</h3>
+          <p>The satellite console looks at the whole coast at once. For a chosen date it marks every patch of water whose colour is far from that spot’s own normal, after removing clouds and haze.</p>
+          <ul>
+            <li>Clouds masked with Cloud Score+, plus a 300 m border</li>
+            <li>Chlorophyll, turbidity and floating-algae indices</li>
+            <li>Only water seen in at least 95% of past images</li>
+          </ul>
+          <a class="walk-link" href="https://coranova.projects.earthengine.app/view/coranova" target="_blank" rel="noopener">Open the satellite console <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </div>
+        <figure class="shot shot-dark">
+          <img src="shared/assets/product/console-map.jpg" alt="The CoraNova satellite console in Google Earth Engine: a Sentinel-2 view of the Al Dhafra coast with unusual water patches marked" loading="lazy" decoding="async" width="1277" height="731">
+          <figcaption>The real CoraNova console on Google Earth Engine · Contains modified Copernicus Sentinel data</figcaption>
+        </figure>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
+        <div class="walk-text">
+          <h3>Check</h3>
+          <p>Each flagged patch arrives with its evidence. CoraNova scores it against eight checks and says plainly when it is more likely sea floor, tide or sediment than a bloom.</p>
+          <ul>
+            <li>How far each index is from normal, in standard deviations</li>
+            <li>Checks for clouds, tile seams, shallow sea floor and sediment</li>
+            <li>High, medium or low confidence, with the reasons shown</li>
+          </ul>
+          <a class="walk-link" href="staff/">Open Investigations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <img src="shared/assets/product/check-evidence.jpg" alt="An alert card from CoraNova Investigations showing a low confidence score, index bars and a list of evidence checks for a patch near Marawah" loading="lazy" decoding="async" width="1400" height="1246">
+          <figcaption>A real patch from 6 Dec 2026, rated low confidence: likely sea floor and tide, not a bloom</figcaption>
+        </figure>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="panel-act" aria-labelledby="tab-act" hidden>
+        <div class="walk-text">
+          <h3>Act</h3>
+          <p>Rangers and scientists decide where to go first. With one click they can ask people near the spot for a photo, open an investigation and record field readings and the lab result.</p>
+          <ul>
+            <li>“Satellite asks you” link, QR code and WhatsApp message</li>
+            <li>Field checklist, oxygen and gas readings, response taken</li>
+            <li>Every alert tracked from detection to response</li>
+          </ul>
+          <a class="walk-link" href="citizen/">See the public reporting app <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <img src="shared/assets/product/act-request.jpg" alt="A verification request in CoraNova with the patch coordinates, the question for people on the shore, a QR code and buttons to copy the link or share on WhatsApp" loading="lazy" decoding="async" width="1400" height="696">
+          <img class="shot-strip" src="shared/assets/product/act-journey.png" alt="The alert journey tracker: detected, reviewed, request sent, shore reports, investigation, lab result, response" loading="lazy" decoding="async" width="1400" height="94">
+          <figcaption>A real verification request and the alert journey tracker (investigation entries in testing)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap how-foot">
+    <p class="caution"><b>Early warning, not a diagnosis.</b> CoraNova flags places worth checking. Only a laboratory test of a water sample can confirm a harmful algal bloom.</p>
+  </div>
+</section>
+
+<!-- 6 · EXPLORE THE PLATFORM -->
+<section class="platform" id="platform" aria-labelledby="platform-title">
+  <div class="wrap platform-head">
+    <p class="eyebrow">Explore the Platform</p>
+    <h2 id="platform-title" class="display">Explore the Coast. Understand the Signals.</h2>
+    <p class="lead">Discover how CoraNova brings satellite observations, coastal intelligence and environmental investigation together in one monitoring experience.</p>
+  </div>
+
+  <div class="wrap stage reveal">
+    <figure class="device device-browser">
+      <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>coranova.vercel.app/staff</span></div>
+      <img src="shared/assets/product/staff-alerts.jpg" alt="CoraNova Investigations: the satellite alerts page with the CSV import, filters for date, status and confidence, and an alert card with its journey tracker" loading="lazy" decoding="async" width="1600" height="1025">
+    </figure>
+    <figure class="device device-phone">
+      <img src="shared/assets/product/citizen-ask.jpg" alt="Report to Protect on a phone: a Satellite asks you card with the requested location and date, and a Start a report button" loading="lazy" decoding="async" width="600" height="1298">
+    </figure>
+    <p class="stage-note">Screenshots of the working prototype with the real 6 Dec 2026 satellite alerts. Staff screens are shown with a demo account.</p>
+  </div>
+
+  <div class="wrap features">
+    <a class="feature reveal" href="https://coranova.projects.earthengine.app/view/coranova" target="_blank" rel="noopener">
+      <span class="feature-n">01</span>
+      <h3>Coastal Monitoring</h3>
+      <p>Explore the Mirfa–Marawah coastline through satellite observations.</p>
+      <span class="feature-go">Satellite console <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+    </a>
+    <a class="feature reveal" href="staff/">
+      <span class="feature-n">02</span>
+      <h3>Anomaly Investigation</h3>
+      <p>Understand unusual water patterns and examine available supporting evidence.</p>
+      <span class="feature-go">Investigations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="feature feature-act reveal" href="citizen/">
+      <span class="feature-n">03</span>
+      <h3>Community Observations</h3>
+      <p>Connect local observations with environmental monitoring.</p>
+      <span class="feature-go">Report to Protect <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+
+  <div class="wrap actions platform-cta">
+    <a class="btn btn-deep btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-line" href="citizen/">Report a Coastal Observation</a>
+  </div>
+</section>
+
+<!-- 7 · OUR COAST -->
+<section class="coast" id="coast" aria-labelledby="coast-title">
+  <div class="coast-open">
+    <figure class="coast-open-media" data-parallax="0.15">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rub_al_Khali_002.JPG?width=2400" alt="Sand dunes east of Liwa Oasis in Al Dhafra, Abu Dhabi" style="object-position:center 60%" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Dune_ranges_(4184948167).jpg?width=2400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+      <figcaption class="photo-credit light">Dunes of Al Dhafra, east of Liwa Oasis · Photo: Nepenthes, Wikimedia Commons</figcaption>
+    </figure>
+    <div class="coast-open-text wrap">
+      <p class="eyebrow light">Our Coast</p>
+      <h2 id="coast-title" class="display light">A Coastline Worth Protecting.</h2>
+      <p class="lead light">On Al Dhafra’s western shore, desert meets a shallow, living sea. The same water holds seagrass, coral and dugongs, and is drawn in at Mirfa to make drinking water. That is why CoraNova watches it.</p>
+    </div>
+  </div>
+
+  <div class="coastmap wrap">
+    <div class="coastmap-text reveal">
+      <p class="eyebrow">The Mirfa–Marawah coast</p>
+      <h3 class="coastmap-title">One stretch of sea, seen from above.</h3>
+      <p>Choose a place to see where it sits. The band crossing the map shows how a Sentinel-2 satellite pass sweeps the whole coast at once.</p>
+      <div class="map-info" id="map-info" aria-live="polite">
+        <p class="map-info-name">Al Dhafra coast</p>
+        <p class="map-info-text">From Bu Tinah in the north-west to Abu al Abyad in the east, the reserve’s islands, shoals and seagrass lie between the open Gulf and the mainland.</p>
+      </div>
+    </div>
+    <figure class="coastmap-fig reveal">
+      <div class="coastmap-canvas">
+        <svg class="coastmap-svg" viewBox="0 0 1100 800" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cm-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A4A75"/><stop offset="1" stop-color="#2F7DB0"/></linearGradient>
+            <linearGradient id="cm-swath" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9BC7E8" stop-opacity="0"/><stop offset=".5" stop-color="#9BC7E8" stop-opacity=".28"/><stop offset="1" stop-color="#9BC7E8" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="1100" height="800" fill="url(#cm-sea)"/>
+          <g class="cm-shoals" fill="#9BC7E8" fill-opacity=".16">
+            <ellipse cx="250" cy="170" rx="120" ry="60"/><ellipse cx="440" cy="470" rx="170" ry="70"/><ellipse cx="760" cy="520" rx="160" ry="55"/><ellipse cx="930" cy="575" rx="130" ry="45"/>
+          </g>
+          <path class="cm-land" d="M0 712 C 150 700 300 690 432 668 C 520 655 560 650 600 648 C 700 646 800 632 900 624 C 980 618 1040 612 1100 606 V800 H0 Z" fill="#E2CFA4"/>
+          <path d="M0 712 C 150 700 300 690 432 668 C 520 655 560 650 600 648 C 700 646 800 632 900 624 C 980 618 1040 612 1100 606" fill="none" stroke="#F6F1E7" stroke-width="3"/>
+          <g class="cm-grid" stroke="#F6F1E7" stroke-opacity=".12" stroke-width="1"><path d="M0 200 H1100 M0 400 H1100 M0 600 H1100 M275 0 V800 M550 0 V800 M825 0 V800"/></g>
+          <rect class="cm-swath" x="-260" y="0" width="260" height="800" fill="url(#cm-swath)"/>
+        </svg>
+        <button type="button" class="pin" style="left:20.9%;top:18.5%" data-name="Bu Tinah" data-text="A protected core area of the reserve: low islands and shoals with very little human activity, feeding grounds for dugongs and turtles." data-href="#butinah"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Bu Tinah</span></button>
+        <button type="button" class="pin" style="left:39.3%;top:56.6%" data-name="Marawah Island" data-text="The island at the heart of the UAE’s first marine biosphere reserve, surrounded by seagrass beds, coral and mangroves." data-href="#marawah"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Marawah</span></button>
+        <button type="button" class="pin pin-bloom" style="left:54.3%;top:78.6%" data-name="Al Mirfa" data-text="Coastal town and the Mirfa power and water complex, which turns Gulf seawater into drinking water." data-href="#mirfa"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Al Mirfa</span></button>
+        <button type="button" class="pin pin-left" style="left:84.8%;top:70.9%" data-name="Abu al Abyad" data-text="The largest island on this stretch of coast, at the eastern edge of the area CoraNova watches." data-href="#final"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Abu al Abyad</span></button>
+        <p class="cm-north" aria-hidden="true">N ↑</p>
+      </div>
+      <figcaption>Place positions from published coordinates. Coastline, shoals and the satellite band are drawn schematically, not to scale.</figcaption>
+    </figure>
+  </div>
+
+  <div class="places wrap">
+    <article class="place reveal" id="mirfa">
+      <figure class="place-media satellite reveal-img">
+        <img src="shared/assets/photos/al-mirfa-sentinel2.jpg" alt="Copernicus Sentinel-2 view of the Al Mirfa coast: the town and harbour on the shore, the seawater intake, and shallow turquoise flats offshore" style="aspect-ratio:339/510" loading="lazy" decoding="async" width="678" height="1020">
+        <figcaption>Al Mirfa from space: Sentinel-2, 26 Nov 2025 · From the CoraNova console. Small orange marks are patches the console flagged that day.</figcaption>
+      </figure>
+      <div class="place-text">
+        <p class="loc"><span>01</span> Al Mirfa · 24.1° N, 53.4° E</p>
+        <h3>Al Mirfa</h3>
+        <p>A coastal town with a long fishing and maritime heritage and a public beach facing the Gulf. Nearby, the Mirfa power and water complex draws seawater to make drinking water, so the health of this water reaches far inland.</p>
+      </div>
+    </article>
+
+    <article class="place place-flip reveal" id="marawah">
+      <figure class="place-media satellite reveal-img">
+        <img src="shared/assets/photos/sentinel2-marawah-area.jpg" alt="Copernicus Sentinel-2 view of shallow turquoise water, sandbanks and seagrass flats in the Marawah area, seasonal median 2021 to 2025" style="aspect-ratio:345/456" width="690" height="912" loading="lazy" decoding="async">
+        <figcaption>Marawah area from space: Sentinel-2 seasonal median, 2021–2025 · From the CoraNova console</figcaption>
+      </figure>
+      <div class="place-text">
+        <p class="loc"><span>02</span> Marawah Marine Biosphere Reserve</p>
+        <h3>Marawah</h3>
+        <p>The UAE’s first UNESCO-recognised marine biosphere reserve. Its 4,255 km² of shallow sea, islands and sandbanks hold seagrass beds, coral reefs and mangroves, and the world’s second-largest dugong community.</p>
+        <p class="note">This is a real satellite view, not a photograph: the same Sentinel-2 data CoraNova uses to watch the water.</p>
+      </div>
+    </article>
+
+    <article class="place reveal" id="butinah">
+      <figure class="place-media reveal-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tortuga_carey_(Eretmochelys_imbricata),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_69.jpg?width=1400" alt="Hawksbill sea turtle swimming over a reef, Ad Dimaniyat Islands, Oman" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Dugong_Marsa_Alam.jpg?width=1400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+        <figcaption>Hawksbill turtle, regional photo from the Ad Dimaniyat Islands, Oman · Photo: Diego Delso, Wikimedia Commons</figcaption>
+      </figure>
+      <div class="place-text">
+        <p class="loc"><span>03</span> Bu Tinah · core area of the reserve</p>
+        <h3>Bu Tinah</h3>
+        <p>A cluster of low islands and shoals inside the Marawah reserve, kept as a protected core area with very little human activity. Its clear shallows are feeding grounds for dugongs and for hawksbill and green turtles, among coral and seagrass.</p>
+        <p class="note">The aerial photograph at the top of this page is Bu Tinah.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 8 · WHO WE PROTECT -->
+<section class="life" id="life" aria-labelledby="life-title">
+  <figure class="life-media" data-parallax="0.12">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dugong_in_sea_grass_meadow,_Marsa_Abu_Dabbab_-_Flickr_-_Ruth_and_Dave.jpg?width=2400" alt="A dugong grazing in a seagrass meadow" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Dugong_Marsa_Alam.jpg?width=2400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+  </figure>
+  <div class="life-shade" aria-hidden="true"></div>
+  <div class="light-rays" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap life-in">
+    <p class="eyebrow light">Who we protect</p>
+    <h2 id="life-title" class="display light">A meadow under the sea, and the gentle giants that graze it.</h2>
+    <p class="lead light">The Marawah reserve shelters the world’s second-largest dugong community. Dugongs feed almost only on seagrass, so the meadows and the dugongs rise and fall together.</p>
+    <ul class="life-list">
+      <li class="reveal"><b>Seagrass meadows</b><span>Nursery for fish and shrimp, food for dugongs and green turtles, and a store of blue carbon. They need clear, sunlit water.</span></li>
+      <li class="reveal"><b>Dugongs and turtles</b><span>Dugongs graze the meadows; hawksbill and green turtles feed among coral and seagrass and nest on quiet islands.</span></li>
+      <li class="reveal"><b>Coastal communities</b><span>Fishing families, Mirfa’s residents and everyone who drinks water made from this sea.</span></li>
+    </ul>
+  </div>
+  <p class="photo-credit light">Dugong in a seagrass meadow, regional photo from Marsa Abu Dabbab, Red Sea · Photo: Ruth and Dave, Wikimedia Commons</p>
+</section>
+
+<!-- 9 · COMMUNITY -->
+<section class="community" id="community" aria-labelledby="community-title">
+  <div class="wrap community-in">
+    <figure class="community-media reveal-img">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman_at_Eastern_mangroves.jpg?width=1400" alt="A fisherman among the mangroves of Abu Dhabi" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Iss069e022976_lrg_Abu_Dhabi_Mangrove_National_Park.jpg?width=1400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+      <figcaption>Fishing among the mangroves, Abu Dhabi · Photo: Wikimedia Commons contributor</figcaption>
+    </figure>
+    <div class="community-text">
+      <p class="eyebrow">Community participation</p>
+      <h2 id="community-title" class="display">Protecting the Coast Takes All of Us.</h2>
+      <p class="lead">A satellite sees colour. People on the shore see the rest: a photo, a smell, dead fish at the waterline. Their reports are matched to nearby alerts.</p>
+      <ul class="people">
+        <li><b>Scientists</b><span>read the signals and plan sampling</span></li>
+        <li><b>Rangers</b><span>decide where boats go first</span></li>
+        <li><b>Fishermen</b><span>see changes at sea every day</span></li>
+        <li><b>Coastal residents</b><span>know what normal looks like</span></li>
+        <li><b>Beach visitors</b><span>can send a photo in under a minute</span></li>
+      </ul>
+      <div class="community-cta">
+        <a class="btn btn-deep" href="citizen/">Report a Coastal Observation <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <figure class="mini-phone"><img src="shared/assets/product/citizen-report.jpg" alt="The reporting app’s last step: a short description and a choice of smell, with a Send report button" loading="lazy" decoding="async" width="600" height="1298"></figure>
+      </div>
+      <p class="small">Arabic and English, no sign-up needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · ABOUT -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap about-in">
+    <div class="about-text">
+      <p class="eyebrow">About Us · Anthos Terra</p>
+      <h2 id="about-title" class="display small">Why we built CoraNova.</h2>
+      <p>We are Anthos Terra, a student team from the University of West London, Ras Al Khaimah, competing in Tatweer Hackathon Edition 2 on the Environment track.</p>
+      <p>Al Dhafra’s coast supports extraordinary marine life and an essential water supply, yet no one can watch all of it from the water. We built CoraNova to test whether free satellite data, careful science and the people of the coast could together spot unusual changes sooner.</p>
+    </div>
+    <div class="about-side">
+      <dl class="about-facts">
+        <div><dt>Team</dt><dd>Anthos Terra</dd></div>
+        <div><dt>Project</dt><dd>CoraNova — From Space to Shore</dd></div>
+        <div><dt>Location</dt><dd>Al Dhafra, Abu Dhabi, UAE</dd></div>
+        <div><dt>Event</dt><dd>Tatweer Hackathon Edition 2 · Environment</dd></div>
+      </dl>
+      <ul class="team-list">
+        <li><b>Syeda Nizalia</b><span>Satellite analysis</span></li>
+        <li><b>Sanjitha</b><span>Front end and UI</span></li>
+        <li><b>Thaspeeha</b><span>Back end</span></li>
+        <li><b>Insia</b><span>Testing and documentation</span></li>
+        <li><b>Saima</b><span>Researcher</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FINAL CTA -->
+<section class="final" id="final" aria-labelledby="final-title">
+  <figure class="final-media" data-parallax="0.15">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/ISS039-E-1986_-_View_of_United_Arab_Emirates_(cropped_to_Abu_al_Abyad).jpg?width=2400" alt="Astronaut photograph of Abu al Abyad island and the shallow coastal waters of Abu Dhabi, seen from the International Space Station" decoding="async" loading="lazy" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial-View-of-Bu-Tinah-Island.jpg?width=2400|shared/assets/photos/sentinel2-marawah-area.jpg" referrerpolicy="no-referrer">
+  </figure>
+  <div class="final-shade" aria-hidden="true"></div>
+  <div class="wrap final-in">
+    <p class="final-quote">The sea doesn’t always tell us when something is wrong. Now, we have a way to listen.</p>
+    <h2 id="final-title" class="display light">The Future of This Coast Starts With What We Notice Today.</h2>
+    <div class="actions">
+      <a class="btn btn-sand btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line light" href="citizen/">Report a Coastal Observation</a>
+    </div>
+  </div>
+  <p class="photo-credit light">Abu al Abyad and the Abu Dhabi coast from the International Space Station · NASA (public domain)</p>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="CoraNova, back to the top"><svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="cn-mark-se" cx="32" cy="39" r="22"/><path class="cn-mark-la" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65A22 22 0 0 1 10.33 42.8z"/><path class="cn-mark-co" d="M10.33 42.8C19 44.3 27.5 48.2 33 52.4s7.8 4.6 10 5.65"/><path class="cn-mark-cn" d="M33 18h2.93l-2.23 25H19.3z"/><path class="cn-mark-bm" d="M33 18L19.6 42.6M35.93 18L33.5 42.6"/><path class="cn-mark-bl" transform="translate(.5 1.8)" d="M20.6 41.8c.4-1.6 2.6-2.4 4.6-1.8 1.4-.9 3.8-.6 4.6.7 1.6.3 2 2 .6 2.8-.8 1.4-3.2 1.6-4.6.9-1.6.8-4 .5-4.8-.6-.6-.4-.6-1.4-.4-2z"/><ellipse class="cn-mark-rg" cx="26.5" cy="43.4" rx="7.6" ry="3.2"/><circle class="cn-mark-ri" cx="32" cy="39" r="22"/><g transform="translate(35 8.5) rotate(-30) scale(.85) translate(-39.4 -10)"><rect class="cn-mark-sa" x="35.9" y="6.5" width="7" height="7" rx="1.2"/><rect class="cn-mark-sa" x="23.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="45.4" y="7.6" width="10" height="4.8" rx="1"/><rect class="cn-mark-sa" x="33" y="9.2" width="3.2" height="1.6"/><rect class="cn-mark-sa" x="42.6" y="9.2" width="3.2" height="1.6"/><circle class="cn-mark-dt" cx="39.4" cy="10" r="1.7"/></g></svg>
+<span class="brand-word">Cora<span>Nova</span></span></a>
+      <p>Satellite early warning of harmful algal blooms along the Mirfa–Marawah coastline.</p>
+      <p class="tag">CoraNova — From Space to Shore.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Explore</h3>
+      <a href="#challenge">The Challenge</a><a href="#how">How It Works</a><a href="#coast">Our Coast</a><a href="#about">About Anthos Terra</a>
+    </nav>
+    <nav aria-label="Platform">
+      <h3>Platform</h3>
+      <a href="platform/">Explore Platform</a><a href="citizen/">Report to Protect</a><a href="staff/">Staff sign-in</a>
+      <a href="https://coranova.projects.earthengine.app/view/coranova" target="_blank" rel="noopener">Satellite console <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </nav>
+    <div>
+      <h3>Where</h3>
+      <p>Al Dhafra, Abu Dhabi, UAE</p>
+      <p>Tatweer Hackathon Edition 2 · Environment Track</p>
+    </div>
+  </div>
+  <details class="wrap credits">
+    <summary>Image credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Aerial-View-of-Bu-Tinah-Island.jpg" target="_blank" rel="noopener">Bu Tinah island, aerial</a> · Aenaon</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG" target="_blank" rel="noopener">Dunes east of Liwa Oasis</a> · Nepenthes</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tortuga_carey_(Eretmochelys_imbricata),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_69.jpg" target="_blank" rel="noopener">Hawksbill turtle, Ad Dimaniyat Islands, Oman</a> · Diego Delso</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Dugong_in_sea_grass_meadow,_Marsa_Abu_Dabbab_-_Flickr_-_Ruth_and_Dave.jpg" target="_blank" rel="noopener">Dugong in seagrass, Marsa Abu Dabbab, Red Sea</a> · Ruth and Dave</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Coral_Reefs_in_the_Persian_Gulf.jpg" target="_blank" rel="noopener">Coral reefs in the Persian Gulf (Landsat 7)</a> · NASA, public domain</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Blooms,_Sediment,_and_Contrails_over_the_Persian_Gulf_(MODIS).jpg" target="_blank" rel="noopener">Blooms, sediment and contrails over the Persian Gulf (MODIS)</a> · NASA, public domain</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Fisherman_at_Eastern_mangroves.jpg" target="_blank" rel="noopener">Fisherman at Eastern Mangroves, Abu Dhabi</a> · Wikimedia Commons contributor</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:ISS039-E-1986_-_View_of_United_Arab_Emirates_(cropped_to_Abu_al_Abyad).jpg" target="_blank" rel="noopener">Abu al Abyad from the ISS (ISS039-E-1986)</a> · NASA, public domain</li>
+      <li>Sentinel-2 views and console screenshots: contains modified Copernicus Sentinel data (ESA), processed in the CoraNova console</li>
+      <li>Product screenshots: the CoraNova prototype, captured by the team</li>
+    </ul>
+    <p>Wikimedia Commons images are used under the licence shown on each file page; NASA images are in the public domain. Regional photos are labelled with the place they were taken.</p>
+  </details>
+</footer>
+
+<script src="shared/home.js" defer></script>
+<script src="shared/earth.js" defer></script>
 </body>
 </html>
