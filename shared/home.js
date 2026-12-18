@@ -42,10 +42,19 @@
     pin.addEventListener('click', function () {
       Array.prototype.forEach.call(pins, function (p) { p.setAttribute('aria-pressed', p === pin ? 'true' : 'false'); });
       if (info) info.innerHTML = '<p class="map-info-name">' + esc(pin.dataset.name) + '</p><p class="map-info-text">' + esc(pin.dataset.text) + '</p>' +
-        (pin.dataset.href ? '<a href="' + esc(pin.dataset.href) + '">Read more</a>' : '');
+        (pin.dataset.href ? '<a href="' + esc(pin.dataset.href) + '">' + esc(window.CoraNovaI18n ? window.CoraNovaI18n.t('Read more') : 'Read more') + '</a>' : '');
     });
   });
 
+
+  // Language switch: if a place is open, redraw its text in the new language
+  // (the default text in the panel is translated by home-i18n.js itself)
+  // Language switch: if a place is selected, rebuild its panel in the new language.
+  // (The default panel text is translated in place by home-i18n.js, so it is left alone here.)
+  document.addEventListener('coranova:lang', function () {
+    var on = document.querySelector('.pin[aria-pressed="true"]');
+    if (on) on.click();
+  });
 
   // Active section in the menu (Home, The Challenge, How It Works, Our Coast, About Us)
   var spyLinks = document.querySelectorAll('.nav-links a[data-spy]');
@@ -91,7 +100,7 @@
     });
   });
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
 
   // Gentle parallax on the large photographs (off when the visitor prefers less motion)
   var layers = reduce ? [] : Array.prototype.map.call(document.querySelectorAll('[data-parallax]'), function (el) {
@@ -101,8 +110,10 @@
   function parallax() {
     ticking = false;
     var vh = window.innerHeight;
+    var still = document.documentElement.classList.contains('a11y-motion');
     layers.forEach(function (l) {
       if (!l.move) return;
+      if (still) { l.move.style.transform = ''; return; }
       var r = l.box.parentElement.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
       var shift = (r.top + r.height / 2 - vh / 2) * -l.speed;

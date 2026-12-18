@@ -17,7 +17,8 @@
   var AFRICA = [[34.2,31.3],[32.3,31.3],[30,31.4],[25,31.6],[20,32],[10,33],[5,10],[10,0],[40,-2],[42,-0.5],[45,2],[48,5],[49.8,8],[51,10.4],[51.2,11.8],[49.5,11.3],[47.4,11.1],[45,10.5],[43.4,11.4],[43.1,12.6],[42.4,13],[41.2,14.5],[40.1,15.6],[39.3,15.9],[38.6,17.5],[37.4,18.8],[37.2,20],[36.9,22],[35.7,23.9],[34.7,25.5],[33.9,26.7],[32.7,28.8],[32.5,29.9],[32.9,29.2],[33.6,28],[34.3,27.9],[34.5,28.6],[34.9,29.5]];
   var DHAFRA = [[51.6,24.25],[52,23.95],[52.7,24.2],[53.4,24.1],[53.9,24.2],[54.2,23.6],[55.1,22.7],[52.6,22.9],[51.6,23.6]];
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prefReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = prefReduce || document.documentElement.classList.contains('a11y-motion');
   var W, H, R, cx, cy, lon0 = TARGET[0], lat0 = -28, raf = 0, running = false, start = 0;
 
   function size() {
@@ -115,8 +116,8 @@
     ctx.beginPath(); ctx.ellipse(T[0], T[1], 8 + pulse * 22, (8 + pulse * 22) * 0.45, 0, 0, 7); ctx.stroke();
     ctx.strokeStyle = '#E2A33B'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(T[0], T[1], 11, 5, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = '#D9622B'; ctx.beginPath(); ctx.arc(T[0], T[1], 4, 0, 7); ctx.fill();
-    ctx.font = '600 13px "IBM Plex Sans", Arial, sans-serif'; ctx.textBaseline = 'middle';
-    var label = 'Mirfa–Marawah coast', lw = ctx.measureText(label).width + 20, lx = T[0] + 14, ly = T[1] + 30;
+    ctx.font = '600 13px "IBM Plex Sans", "IBM Plex Sans Arabic", Arial, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; if ('direction' in ctx) ctx.direction = 'ltr';
+    var label = document.documentElement.lang === 'ar' ? 'ساحل المرفأ ومروح' : 'Mirfa–Marawah coast', lw = ctx.measureText(label).width + 20, lx = T[0] + 14, ly = T[1] + 30;
     ctx.fillStyle = 'rgba(16,34,46,.78)'; ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(lx, ly - 12, lw, 24, 12); else ctx.rect(lx, ly - 12, lw, 24);
     ctx.fill(); ctx.fillStyle = '#F6F1E7'; ctx.fillText(label, lx + 10, ly);
@@ -140,6 +141,12 @@
   function onVis() { if (document.hidden) stop(); else if (visible) play(); }
   function onResize() { size(); if (!running) still(); }
   document.addEventListener('visibilitychange', onVis);
+  // Accessibility panel (stop motion) and language switch (label) redraw the globe
+  document.addEventListener('coranova:a11y', function () {
+    reduce = prefReduce || document.documentElement.classList.contains('a11y-motion');
+    if (reduce) { stop(); still(); } else if (visible && !document.hidden) play();
+  });
+  document.addEventListener('coranova:lang', function () { if (!running) still(); });
   var ro = 'ResizeObserver' in window ? new ResizeObserver(onResize) : null;
   if (ro) ro.observe(box); else window.addEventListener('resize', onResize);
   window.addEventListener('pagehide', function () {
