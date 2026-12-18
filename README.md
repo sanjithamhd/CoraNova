@@ -269,11 +269,10 @@ Details: [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md)
 | Community verification | WhatsApp sharing and copy link next to the QR code |
 | Tracking | Alert map, repeat sightings, progress tracker, forward-only status |
 | Response | Response recorded after the laboratory result |
-| Website | Product-first homepage (challenge, monitoring gap, See → Check → Act walkthrough, coast map, team) and a platform hub |
+| Website homepage redesign | Redesigned the existing Cora Nova website homepage to be more product-focused, highlighting the environmental challenge, monitoring gap, See → Check → Act workflow, coastal monitoring map.
 | Accessibility | An accessibility button on the home page and the platform: three text sizes, high contrast, stop animations, highlight links and a readable font, remembered on the device |
 | Guided tours | Step-by-step tours on the platform page (9 steps, Arabic and English), in Investigations (each tab in turn) and in the satellite console (11 steps, with the control being described outlined) |
 | Staff sign-in | Show / hide password button, and Enter to sign in |
-| Configuration | Added after the 15 December deadline: the Supabase project URL and publishable (public) key in `config.js`, so the live citizen and staff apps connect to the database. No secret or service-role keys are in the repository. |
 
 ---
 
