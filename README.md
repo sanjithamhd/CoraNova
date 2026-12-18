@@ -365,7 +365,7 @@ AI tools supported parts of this project. The team directed the work, reviewed e
 
 | Tool | Used for |
 |---|---|
-| Claude (Anthropic) | Coding, Debugging and Earth engine scripts |
+| Claude (Anthropic) | Coding assistance and debugging support for the website and Earth Engine scripts |
 | Kokoro (open-source text-to-speech) | The AI-generated narration voice in the pitch video |
 
 Scientific claims were checked against the cited sources.
