@@ -95,8 +95,18 @@ CoraNova monitors the whole coast with Sentinel-2 imagery. It compares each loca
 
 1. **Satellite console:** open the console and choose an observation date. Patches of unusual water colour appear on the map, each compared with the same spot's 2021–2025 normal and listed with its priority and reasons.
 2. **Citizen app:** open https://coranova.vercel.app/citizen/ on a phone. Switch between Arabic and English, choose what you saw, add a photo, your location and any smell, and send. No sign-up is needed.
-3. **Staff app:** open https://coranova.vercel.app/staff/ and sign in with the judges' account provided in the submission form. Under **Satellite alerts**, choose **2026-12-06** to see the 17 real patches. Each one shows its confidence, z-score bars and evidence checks. From an alert you can create a *"Satellite asks you"* request (link, QR code, WhatsApp) and open a field investigation.
+3. **Staff app:** open https://coranova.vercel.app/staff/ and sign in with the staff demo account below. Under **Satellite alerts**, choose **2026-12-06** to see the 17 real patches. Each one shows its confidence, z-score bars and evidence checks. From an alert you can create a *"Satellite asks you"* request (link, QR code, WhatsApp) and open a field investigation.
 4. **Walkthrough:** the demo video shows the whole flow, from detection to response.
+
+**Staff demo account (Investigations)**
+
+| | |
+|---|---|
+| Sign-in page | https://coranova.vercel.app/staff/ |
+| Email | `coranovaapp16@gmail.com` |
+| Password | `hello26@` |
+
+<sub>A demo account for judges and reviewers, shared for the hackathon review period. Its password will be changed after judging.</sub>
 
 ---
 
@@ -259,8 +269,13 @@ Details: [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md)
 | Community verification | WhatsApp sharing and copy link next to the QR code |
 | Tracking | Alert map, repeat sightings, progress tracker, forward-only status |
 | Response | Response recorded after the laboratory result |
-| Website | Product-first homepage, platform hub, demo page with walkthrough and feature maps |
-| Pitch | 8-slide interactive deck |
+| Website | Product-first homepage (challenge, monitoring gap, See → Check → Act walkthrough, coast map, team) and a platform hub |
+| Arabic home page | The whole home page switches between Arabic and English, right to left, with one button; the choice carries over to the platform and citizen pages |
+| Accessibility | An accessibility button on the home page and the platform: three text sizes, high contrast, stop animations, highlight links and a readable font, remembered on the device |
+| Guided tours | Step-by-step tours on the platform page (9 steps, Arabic and English), in Investigations (each tab in turn) and in the satellite console (11 steps, with the control being described outlined) |
+| Staff sign-in | Show / hide password button, and Enter to sign in |
+| Team | Full team names on the website |
+| Pitch | 8-slide interactive deck with a calm ocean-and-space score, and a demo video |
 | Configuration | Added after the 15 December deadline: the Supabase project URL and publishable (public) key in `config.js`, so the live citizen and staff apps connect to the database. No secret or service-role keys are in the repository. |
 
 ---
