@@ -431,10 +431,10 @@ Scientific claims were checked against the cited sources.
 | Member | Role |
 |---|---|
 | Syeda Nizalia | Satellite Analysis (Google Earth Engine) |
-| Sanjitha | Frontend Development and UI |
-| Thaspeeha | Backend Development (Database and Integration) |
-| Insia | Testing and Documentation |
-| Saima | Site Research and Geographical Analysis |
+| Sanjitha Mohammed Furkan| Frontend Development and UI |
+| Thaspeeha Vahithu | Backend Development (Database and Integration) |
+| Insia Syed | Testing and Documentation |
+| Saima Tasnim| Site Research and Geographical Analysis |
 
 <sub>Syeda, Sanjitha, Thaspeeha and Insia: BSc (Hons) Computer Science, University of West London, Ras Al Khaimah. Saima: Dubai College of Tourism.</sub>
 
