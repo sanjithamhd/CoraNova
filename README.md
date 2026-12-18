@@ -1,10 +1,11 @@
 <div align="center">
-
-# CoraNova
-
-**Satellite early warning for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra, UAE**
-
-Team Anthos Terra · Tatweer Hackathon Edition 2 · Track 1: Environment
+ 
+# 🛰️ CoraNova · From Space to Shore
+ 
+### Satellite early warning for harmful algal blooms on the Mirfa–Marawah coast, Al Dhafra, UAE
+ 
+**Tatweer Hackathon Edition 2 · Track 1: Environment · Team Anthos Terra**
+ 
 
 [Live website](https://coranova.vercel.app) · [Pitch deck](https://coranova-pitch.vercel.app/#1) · [Satellite console](https://coranova.projects.earthengine.app/view/coranova) · [Demo](https://coranova.vercel.app/demo/)
 
