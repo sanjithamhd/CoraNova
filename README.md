@@ -84,9 +84,9 @@ Full steps: [`docs/SETUP.md`](docs/SETUP.md).
 | Name | Role | Programme and institution |
 |---|---|---|
 | Syeda Nizalia | Satellite analysis (Google Earth Engine) | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
-| Sanjitha | Front end and UI | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
+| Sanjitha Mohammed Furkan | Front end and UI | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
 | Thaspeeha | Back end (database and integration) | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
 | Insia | Testing and documentation | BSc (Hons) Computer Science, University of West London, Ras Al Khaimah |
-| Saima | Site research and geographical analysis | Dubai College of Tourism; Level 3 in Tourism Operations |
+| Saima Tanim | Site research and geographical analysis | Dubai College of Tourism; Level 3 in Tourism Operations |
 
 
