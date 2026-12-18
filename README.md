@@ -166,7 +166,7 @@ This result is consistent with the system's purpose. In shallow, bright coastal 
 <table>
 <tr>
 <td align="center"><img src="docs/evidence/feedback-shaheen.png" width="300" alt="Written feedback from Dr H Shaheen, 15 Dec 2026"/><br/>Feedback: Dr H Shaheen</td>
-<td align="center"><img src="docs/evidence/feedback-kamaruddin.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
+<td align="center"><img src="docs/evidence/feedback-kamaruddin.png.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
 <td align="center"><img src="docs/evidence/feedback-sumaya.png" width="300" alt="Written feedback from Sumaya Khan, 15 Dec 2026"/><br/>Feedback: Sumaya Khan</td>
 </tr>
 </table>
