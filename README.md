@@ -19,20 +19,22 @@
 ## Contents
 
 1. [Overview](#1-overview)
-2. [Links](#2-links)
+2. [Links and how to try it](#2-links-and-how-to-try-it)
 3. [Method](#3-method)
 4. [Technology](#4-technology)
 5. [Testing and validation](#5-testing-and-validation)
 6. [Improvements from testing](#6-improvements-from-testing)
 7. [Changes since Milestone 3](#7-changes-since-milestone-3)
-8. [EAD discussions](#8-ead-discussions)
-9. [Future work](#9-future-work)
-10. [Impact and vision](#10-impact-and-vision)
-11. [Repository](#11-repository)
-12. [Limitations](#12-limitations)
-13. [Data and acknowledgements](#13-data-and-acknowledgements)
-14. [AI use](#14-ai-use)
-15. [Team](#15-team)
+8. [Novelty](#8-novelty)
+9. [Feasibility and cost](#9-feasibility-and-cost)
+10. [EAD discussions](#10-ead-discussions)
+11. [Future work](#11-future-work)
+12. [Impact and vision](#12-impact-and-vision)
+13. [Repository](#13-repository)
+14. [Limitations](#14-limitations)
+15. [Data and acknowledgements](#15-data-and-acknowledgements)
+16. [AI use](#16-ai-use)
+17. [Team](#17-team)
 
 ---
 
@@ -79,15 +81,22 @@ CoraNova monitors the whole coast with Sentinel-2 imagery. It compares each loca
 
 ---
 
-## 2. Links
+## 2. Links and how to try it
 
 | Resource | URL |
 |---|---|
-| Live website | https://coranova.vercel.app |
-| Pitch deck | https://coranova-pitch.vercel.app/#1 |
+| Live website (MVP) | https://coranova.vercel.app |
 | Demo video | https://canva.link/4wakj36zspf9zt9 |
+| Pitch deck | https://coranova-pitch.vercel.app/#1 |
 | Satellite console | https://coranova.projects.earthengine.app/view/coranova |
-| Product walkthrough (2 min 48 s) | https://coranova.vercel.app/platform/ |
+| Product walkthrough (2 min 48 s) | https://coranova.vercel.app/demo/ |
+
+### Try it in five minutes
+
+1. **Satellite console:** open the console and choose an observation date. Patches of unusual water colour appear on the map, each compared with the same spot's 2021–2025 normal and listed with its priority and reasons.
+2. **Citizen app:** open https://coranova.vercel.app/citizen/ on a phone. Switch between Arabic and English, choose what you saw, add a photo, your location and any smell, and send. No sign-up is needed.
+3. **Staff app:** open https://coranova.vercel.app/staff/ and sign in with the judges' account provided in the submission form. Under **Satellite alerts**, choose **2026-12-06** to see the 17 real patches. Each one shows its confidence, z-score bars and evidence checks. From an alert you can create a *"Satellite asks you"* request (link, QR code, WhatsApp) and open a field investigation.
+4. **Walkthrough:** the demo video shows the whole flow, from detection to response.
 
 ---
 
@@ -252,10 +261,55 @@ Details: [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md)
 | Response | Response recorded after the laboratory result |
 | Website | Product-first homepage, platform hub, demo page with walkthrough and feature maps |
 | Pitch | 8-slide interactive deck |
+| Configuration | Added after the 15 December deadline: the Supabase project URL and publishable (public) key in `config.js`, so the live citizen and staff apps connect to the database. No secret or service-role keys are in the repository. |
 
 ---
 
-## 8. EAD discussions
+## 8. Novelty
+
+| Existing approach | What it covers | What CoraNova adds |
+|---|---|---|
+| Fixed buoys and scheduled sampling | Accurate readings at a few points, a few times a year | A view of the whole coast between those points and between visits |
+| Regional ocean-colour products (e.g. chlorophyll maps from ocean-colour satellites) | Broad chlorophyll patterns, typically at hundreds of metres to kilometres per pixel | 10–20 m detail near the shore, each spot compared with its **own** seasonal normal, and the evidence for and against each alert |
+| General citizen-science apps | Public reports of what people notice | Targeted requests: the satellite asks people near a **specific** flagged patch to check it |
+
+CoraNova's contribution is the **combination** of the following, built for the Mirfa–Marawah coast:
+
+- per-location anomaly detection at high resolution;
+- explainable evidence checks;
+- targeted community verification;
+- a tracked path from detection to laboratory result.
+
+We have not found an existing tool for this coast that combines these steps. We would welcome being pointed to one.
+
+---
+
+## 9. Feasibility and cost
+
+**Who could run it.** A coastal monitoring team, such as rangers and marine scientists responsible for the reserve, would review alerts and send requests. Field teams would sample and record lab results. This is a proposed operating model; no operator has agreed to run CoraNova.
+
+**What it costs to run.** The software runs on public data and standard cloud services:
+
+| Item | Cost (list prices, December 2026) |
+|---|---|
+| Sentinel-2 imagery and Cloud Score+ | Free |
+| Google Earth Engine | Free for noncommercial and research use, within a monthly compute quota. Government operational use needs a commercial licence, billed per compute hour (from $0.40 per EECU-hour, plus a platform fee). |
+| Supabase (database, storage) | Free tier for testing; Pro from $25 per month |
+| Vercel (hosting) | Hobby plan for non-commercial use; Pro $20 per member per month |
+| Field sampling and laboratory tests | Uses existing sampling capacity; costs depend on the operator |
+
+The running cost of the software is small compared with one bloom closing a beach or a desalination intake. The main real-world costs are staff time and field and laboratory work, which CoraNova aims to direct to the right place sooner.
+
+**Who benefits.**
+
+- **Rangers and scientists:** prioritised, explained alerts.
+- **The desalination plant and the Al Dhafra community:** earlier warning near the intake.
+- **Fishermen and residents:** a simple way to report what they see.
+- **The reserve's wildlife:** seagrass, dugongs and turtles.
+
+---
+
+## 10. EAD discussions
 
 Team Anthos Terra has contacted the **Environment Agency – Abu Dhabi (EAD)** about potential collaboration.
 
@@ -280,7 +334,7 @@ Areas the team hopes to explore with EAD:
 
 ---
 
-## 9. Future work
+## 11. Future work
 
 | Horizon | Work |
 |---|---|
@@ -297,7 +351,7 @@ Areas the team hopes to explore with EAD:
 
 ---
 
-## 10. Impact and vision
+## 12. Impact and vision
 
 CoraNova aims to make coastal change visible **while there is still time to act**, across the whole sea rather than at a few fixed points.
 
@@ -309,7 +363,7 @@ CoraNova aims to make coastal change visible **while there is still time to act*
 
 ---
 
-## 11. Repository
+## 13. Repository
 
 | Path | Contents |
 |---|---|
@@ -335,7 +389,7 @@ Setup: [`docs/SETUP.md`](docs/SETUP.md) · Data: [`docs/DATASETS.md`](docs/DATAS
 
 ---
 
-## 12. Limitations
+## 14. Limitations
 
 - **Scope of detection:** CoraNova detects unusual water colour. It does not predict blooms or identify species.
 - **Validation:** results have not yet been validated against field or laboratory data. The thresholds (z ≥ 3, 300 m cloud buffer) are defaults, not calibrated values.
@@ -346,7 +400,7 @@ Setup: [`docs/SETUP.md`](docs/SETUP.md) · Data: [`docs/DATASETS.md`](docs/DATAS
 
 ---
 
-## 13. Data and acknowledgements
+## 15. Data and acknowledgements
 
 All data used is public:
 
@@ -359,7 +413,7 @@ Imagery contains modified Copernicus Sentinel data. The team thanks the three ex
 
 ---
 
-## 14. AI use
+## 16. AI use
 
 AI tools supported parts of this project. The team directed the work, reviewed every output and is responsible for the final submission.
 
@@ -372,7 +426,7 @@ Scientific claims were checked against the cited sources.
 
 ---
 
-## 15. Team
+## 17. Team
 
 | Member | Role |
 |---|---|
@@ -388,4 +442,3 @@ Scientific claims were checked against the cited sources.
 <br/>
 <sub>CoraNova · From Space to Shore · Team Anthos Terra · 2026</sub>
 </div>
-
