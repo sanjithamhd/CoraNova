@@ -89,18 +89,82 @@ var alertsPanel = ui.Panel(null, null, { backgroundColor: COL.bg });
 var detailPanel = ui.Panel(null, null, { backgroundColor: COL.bg });
 var sourcesPanel = ui.Panel(null, null, { backgroundColor: COL.bg });
 
+var secDetect = L('1 · DETECT', S.h2), secAlerts = L('2 · VERIFY → 4 · PRIORITISE · anomalies', S.h2),
+    secSelected = L('SELECTED', S.h2), secSources = L('DATA SOURCES', S.h2);
+var tourBtn = ui.Button({ label: '▶ Take the tour (1 min)', style: { stretch: 'horizontal', margin: '0 0 8px 0' } });
+
 panel.add(header)
-  .add(L('1 · DETECT', S.h2))
+  .add(tourBtn)
+  .add(secDetect)
   .add(L('Sentinel-2 observation date (cloud % per granule):', S.m)).add(dateSelect)
   .add(L('Older dates: type a month and press Load month (Sentinel-2 L2A from 2017):', S.m)).add(monthRow)
   .add(L('Anomaly threshold (robust z-score):', S.m)).add(zSlider)
   .add(hideArtefacts)
   .add(runBtn).add(statusLabel)
   .add(summaryPanel)
-  .add(L('2 · VERIFY → 4 · PRIORITISE · anomalies', S.h2)).add(alertsPanel)
-  .add(L('SELECTED', S.h2)).add(detailPanel)
-  .add(L('DATA SOURCES', S.h2)).add(sourcesPanel)
+  .add(secAlerts).add(alertsPanel)
+  .add(secSelected).add(detailPanel)
+  .add(secSources).add(sourcesPanel)
   .add(L('Method: docs/METHODOLOGY.md · All model outputs are indicative.', S.m));
+
+
+// ---------------------------------------------------------------------------
+// Guided tour: a small card on the map walks through the console step by step and outlines
+// the control it is talking about (gold border). Close it at any time; nothing is changed.
+// ---------------------------------------------------------------------------
+var TOUR = [
+  [null, 'Welcome to the CoraNova console',
+    'This console looks at the whole Mirfa–Marawah coast in Sentinel-2 images and flags water whose colour is unusual for that place and season. This tour takes about a minute.'],
+  [dateSelect, '1 · Choose a date',
+    'Pick a Sentinel-2 observation date. The cloud percentage is shown for each date: clearer days give better results.'],
+  [monthRow, 'Older dates',
+    'Type a month (for example 2025-11) and press Load month to list dates back to 2017.'],
+  [zSlider, 'How unusual counts as unusual',
+    'The anomaly threshold is a robust z-score: how far the water is from its own 2021–2025 normal. 3 is the default; higher means fewer, stronger patches.'],
+  [hideArtefacts, 'Hide image artefacts',
+    'Tile seams and straight strips from the satellite are hidden by default, so they are not mistaken for blooms.'],
+  [runBtn, 'Analyse this date',
+    'Runs the comparison: clouds are removed first, then every water pixel is compared with the same spot and season in 2021–2025. The first run of a date can take a minute.'],
+  [split, 'Normal and observed, side by side',
+    'Left: the seasonal normal (median 2021–2025). Right: the chosen date. Drag the divider to compare; flagged patches are outlined on the map.'],
+  [alertsPanel, '2–4 · Patches by priority',
+    'Each patch is checked against the previous and next satellite pass and ranked with written reasons. Click a patch ID to see it.'],
+  [detailPanel, 'Selected patch',
+    'Evidence for the selected patch: the reasons, the likely type, nearby habitat and wind, scientist tools, and a “Satellite asks you” link to send to people on the shore.'],
+  [sourcesPanel, 'Data sources',
+    'Every dataset with how recent it is: Sentinel-2, ERA5 and GFS wind, sea temperature and the reserve boundary.'],
+  [null, 'Early warning, not a diagnosis',
+    'A flagged patch is a place worth checking. Only a laboratory test of a water sample can confirm a harmful algal bloom. Alerts can be exported to the CoraNova staff page.']
+];
+var tourStep = 0, tourMarked = null;
+var tourTitle = ui.Label('', { fontSize: '14px', fontWeight: 'bold', color: '#0A4A75', margin: '2px 0 4px 0' });
+var tourText = ui.Label('', { fontSize: '12px', color: '#10222E', whiteSpace: 'pre-wrap', margin: '0 0 6px 0' });
+var tourCount = ui.Label('', { fontSize: '11px', color: '#A63F16', fontWeight: 'bold', margin: '0' });
+var tourBack = ui.Button({ label: '‹ Back', style: { margin: '0 4px 0 0' } });
+var tourNext = ui.Button({ label: 'Next ›', style: { margin: '0 4px 0 0' } });
+var tourClose = ui.Button({ label: 'Close', style: { margin: '0' } });
+var tourCard = ui.Panel([tourCount, tourTitle, tourText, ui.Panel([tourBack, tourNext, tourClose], ui.Panel.Layout.flow('horizontal'))],
+  null, { position: 'bottom-right', width: '330px', padding: '10px 12px', backgroundColor: '#FFFFFF', border: '2px solid #E2A33B' });
+
+function tourMark(w) {
+  if (tourMarked) tourMarked.style().set('border', '0px solid #07131D');
+  tourMarked = null;
+  if (w && w !== split) { w.style().set('border', '2px solid #E2A33B'); tourMarked = w; }
+}
+function tourShow(n) {
+  tourStep = Math.max(0, Math.min(TOUR.length - 1, n));
+  var s = TOUR[tourStep], last = tourStep === TOUR.length - 1;
+  tourCount.setValue((tourStep + 1) + ' of ' + TOUR.length);
+  tourTitle.setValue(s[1]); tourText.setValue(s[2]);
+  tourBack.style().set('shown', tourStep > 0);
+  tourNext.setLabel(last ? 'Finish' : 'Next ›');
+  tourMark(s[0]);
+}
+function tourEnd() { tourMark(null); rightMap.remove(tourCard); tourBtn.setDisabled(false); }
+tourBack.onClick(function () { tourShow(tourStep - 1); });
+tourNext.onClick(function () { if (tourStep === TOUR.length - 1) tourEnd(); else tourShow(tourStep + 1); });
+tourClose.onClick(tourEnd);
+tourBtn.onClick(function () { tourBtn.setDisabled(true); rightMap.add(tourCard); tourShow(0); });
 
 ui.root.clear();
 ui.root.add(panel);
