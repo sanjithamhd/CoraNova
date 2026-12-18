@@ -144,10 +144,22 @@
     if (!countTimer) countTimer = setInterval(function () { if (!document.hidden) refreshCounts(); }, 60000);
   }
 
+  // Show / hide password (eye button on the sign-in form)
+  var EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_SHUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
   function loginView() {
     main.innerHTML = '<div class="login card"><h2>Staff sign in</h2><p class="lead">For scientists and rangers. Citizens use the public reporting page.</p>' +
-      '<label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">' +
+      '<label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email"><label for="pw">Password</label><div class="pw-wrap"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="pw-eye" id="pweye" aria-controls="pw" aria-pressed="false" aria-label="Show password" title="Show password">' + EYE_OPEN + '</button></div>' +
       '<div class="actions"><button type="button" class="btn" id="go">Sign in</button><button type="button" class="btn ghost" id="su">Create account</button></div><div id="msg" aria-live="polite"></div></div>';
+    document.getElementById('pweye').onclick = function () {
+      var pw = document.getElementById('pw'), show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      this.setAttribute('aria-pressed', show ? 'true' : 'false');
+      this.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); this.title = this.getAttribute('aria-label');
+      this.innerHTML = show ? EYE_SHUT : EYE_OPEN;
+      pw.focus();
+    };
+    document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('go').click(); });
     document.getElementById('go').onclick = async function () {
       var r = await sb.auth.signInWithPassword({ email: val('em'), password: val('pw') });
       if (r.error) document.getElementById('msg').innerHTML = err(r.error.message); else boot();
