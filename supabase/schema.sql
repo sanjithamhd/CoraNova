@@ -1,5 +1,5 @@
 -- =====================================================================
--- CoastWatch – Supabase schema (run once in Supabase → SQL Editor)
+-- CoraNova – Supabase schema (run once in Supabase → SQL Editor)
 -- Citizens (anonymous) can only INSERT reports and upload photos.
 -- Staff (signed-in users you invite) can read and update everything.
 -- =====================================================================
