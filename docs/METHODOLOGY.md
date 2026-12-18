@@ -1,6 +1,6 @@
 # Scientific methodology (v1)
 
-CoastWatch detects **unusual changes in water colour** on the Mirfa–Marawah coast and helps people decide what to investigate.
+CoraNova detects **unusual changes in water colour** on the Mirfa–Marawah coast and helps people decide what to investigate.
 It does **not** detect harmful algal blooms on its own. Only field sampling and laboratory analysis can confirm one.
 
 ## 1. Study area
@@ -31,12 +31,12 @@ It does **not** detect harmful algal blooms on its own. Only field sampling and 
 
 For a target image of tile *T* on date *D*:
 
-- History = all images of **the same tile *T***, years **2019–2025**, within **±30 days of the same day-of-year**, excluding anything within 20 days of *D*.
+- History = all images of **the same tile *T***, years **2021–2025**, within **±21 days of the same day-of-year**, excluding anything within 20 days of *D*.
 - Per pixel: **median** *m* and **median absolute deviation** MAD of each index.
 - Robust spread *s* = max(1.4826 · MAD, floor), with floors NDCI 0.01, red 0.002, FAI 0.002.
 - **Valid observation count** *n* and **water frequency** (share of valid past observations classified as water).
 
-A pixel is used only if *n* ≥ 8 **and** water frequency ≥ 80%. Otherwise it is shown as "no reliable baseline", never as normal.
+A pixel is used only if *n* ≥ 8 **and** water frequency ≥ 95%. Otherwise it is shown as "no reliable baseline", never as normal.
 
 Comparing each tile with its own history removes tile-to-tile processing differences, the straight-edge artefact we saw in early tests.
 
@@ -92,7 +92,7 @@ Habitat area is calculated **only** where the Allen Coral Atlas actually maps se
 
 - NDCI responds to chlorophyll but also to some sediment and bottom effects in shallow, bright Gulf waters. The sediment and shallow flags reduce but do not remove this.
 - Dust and high aerosol in the Gulf affect atmospheric correction. The scene-shift check helps; per-pixel residual errors remain.
-- 2019–2025 baselines may include past bloom events, which widens the "normal" range (a conservative bias: fewer alerts).
+- 2021–2025 baselines may include past bloom events, which widens the "normal" range (a conservative bias: fewer alerts).
 - No in-situ data has been used yet to calibrate thresholds. **No detection accuracy is claimed** until ground-truth validation is done.
 - Independent sensors (Sentinel-3 OLCI, Landsat 8/9) are not yet used for automatic corroboration.
 
