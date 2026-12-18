@@ -264,6 +264,8 @@ Team Anthos Terra has contacted the **Environment Agency – Abu Dhabi (EAD)** a
 | 15 December 2026 | EAD's ADERN facilitation team asked for a cover letter or presentation, so it can assess the meeting request. They asked it to cover the team, the project scope, the datasets needed, the expected outcomes and the support sought. |
 | Next | The team will submit the requested information. |
 
+<p align="center"><img src="docs/evidence/ead-response.png" width="600" alt="Email response from EAD's ADERN facilitation team, 15 Dec 2026"/><br/>EAD response, 15 December 2026</p>
+
 Areas the team hopes to explore with EAD:
 
 - **Environmental research:** bloom history and local conditions.
