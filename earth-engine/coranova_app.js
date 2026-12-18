@@ -1,8 +1,8 @@
 /**
- * Cora Nova (CoastWatch engine) – Earth Engine App (scientist & ranger console)
+ * CoraNova – Earth Engine App (scientist & ranger console)
  * "From Space to Shore"
  *
- * Requires coastwatch_lib saved in the same repository.
+ * Requires coranova_lib and coranova_science saved in the same repository.
  * Publish: Code Editor → Apps → New App → choose this script.
  *
  * Every number on screen is either an observation, a model output or a
@@ -16,7 +16,7 @@ var C = CW.CONFIG, G = CW.geo;
 // Patches smaller than this without a chlorophyll signal are always Low
 var C_SMALL_KM2 = 0.5;
 
-var CITIZEN_URL = 'https://coranova.vercel.app/citizen';
+var CITIZEN_URL = 'https://coranova.vercel.app/citizen/';
 
 // ---------------------------------------------------------------------------
 // Style
@@ -301,6 +301,9 @@ function assess(f, before, after, k, pending) {
   var zmax = (p.z_ndci_max || 0) - state.shift;
   var chlFrac = p.chl_frac_mean || 0, shallow = p.shallow_mean || 0;
   var sedLike = (p.z_red_mean || 0) >= k;
+  // Red-brown blooms (e.g. red tides) raise the red band too, so turbidity alone must not rule them out:
+  // when the chlorophyll index is also clearly up, the patch is kept for checking (same rule as staff/app.js).
+  var redBrown = sedLike && zmax >= k && ((p.z_ndci_mean || 0) - state.shift) >= k / 2;
   var prevHit = p.prev_hit === 1, nextHit = p.next_hit === 1;
   var prevSeen = p.prev_seen === 1, nextSeen = p.next_seen === 1;
 
@@ -311,6 +314,7 @@ function assess(f, before, after, k, pending) {
   if (shape.artefact) cls = 'Likely image artefact (straight strip along the image grid)';
   else if (seam) cls = 'Likely image artefact (tile seam)';
   else if (shallow >= 0.5) cls = 'Shallow-water colour change (likely tide or sea floor)';
+  else if (redBrown) cls = 'Possible red-brown bloom or sediment (check on site)';
   else if (sedLike && chlFrac < 0.5) cls = 'Turbid water / sediment (no chlorophyll signal)';
   else if (chlFrac >= 0.5 && !sedLike) cls = 'Possible elevated chlorophyll signal';
   if (cls === 'Possible elevated chlorophyll signal' && (prevHit || nextHit)) cls = 'Potential algal bloom (repeated chlorophyll signal)';
@@ -334,7 +338,8 @@ function assess(f, before, after, k, pending) {
   reasons.push('Cloud/haze pixels and a ' + C.CLOUD_BUFFER_M + ' m border were removed (Cloud Score+ ≥ ' + C.CS_PLUS_THRESHOLD + ', SCL).');
   reasons.push('Compared with the same Sentinel-2 tile and orbit history (same viewing angle), and pixels within ' + C.EDGE_BUFFER_M / 1000 + ' km of the swath edge removed.');
   reasons.push('Haze/glint shifts measured and removed separately for each satellite tile.');
-  if (sedLike) reasons.push('Red-band (turbidity) anomaly present → sediment may explain the colour change.');
+  if (redBrown) reasons.push('Red-band (turbidity) and chlorophyll index both up → could be sediment or a red-brown bloom such as a red tide; not ruled out.');
+  else if (sedLike) reasons.push('Red-band (turbidity) anomaly present → sediment may explain the colour change.');
   if (shallow >= 0.5) reasons.push('Mostly optically shallow water → the sea floor may affect the colour.');
   if (seam) reasons.push('Lies within ' + C.SEAM_HALF_WIDTH_M / 1000 + ' km of where two Sentinel-2 tiles meet. Each tile is compared with its own history, so small steps appear along the join.');
   if (shape.artefact) reasons.push('Shape: ' + shape.longSide.toFixed(1) + ' km long, ' + shape.aspect.toFixed(0) + '× longer than wide, aligned with the image grid → typical of a tile/swath seam, not of water.');
@@ -344,7 +349,7 @@ function assess(f, before, after, k, pending) {
   var why = [], priority = 'Low';
   var nearMirfa = p.dist_mirfa_km !== undefined && p.dist_mirfa_km <= 10;
   var asset = p.in_marawah || nearMirfa;
-  var chlSignal = cls.indexOf('chlorophyll') !== -1 || cls.indexOf('algal') !== -1;
+  var chlSignal = cls.indexOf('Possible elevated chlorophyll') === 0 || cls.indexOf('Potential algal bloom') === 0 || cls.indexOf('Possible red-brown') === 0;
   var shallowCase = cls.indexOf('Shallow-water') === 0;
   var sedimentCase = cls.indexOf('Turbid water') === 0;
   var artefactCase = cls.indexOf('Likely image artefact') === 0;
@@ -354,8 +359,9 @@ function assess(f, before, after, k, pending) {
     if (p.in_marawah) why.push('Inside Marawah Marine Biosphere Reserve (WDPA).');
     if (nearMirfa) why.push(p.dist_mirfa_km.toFixed(1) + ' km from the Mirfa power & water complex site.');
     if (status === 'Repeated observation') why.push('Seen on more than one date.');
-    why.push(chlSignal ? 'Chlorophyll-type signal (NDCI up, no matching turbidity, not optically shallow).'
-                       : 'Colour change only: no clear chlorophyll signal (could be sediment or sea floor).');
+    why.push(redBrown && cls.indexOf('red-brown') !== -1 ? 'Chlorophyll index and turbidity both up: possible red-brown bloom (or sediment). Check on site.'
+             : chlSignal ? 'Chlorophyll-type signal (NDCI up, no matching turbidity, not optically shallow).'
+                         : 'Colour change only: no clear chlorophyll signal (could be sediment or sea floor).');
     if (!wellSupported) why.push('Thin history: only ' + (p.n_base_mean || 0).toFixed(0) + ' past observations on average, so "normal" is uncertain.');
     why.push('Peak anomaly z = ' + zmax.toFixed(1) + ', mean z = ' + ((p.z_ndci_mean || 0) - state.shift).toFixed(1) + ', area ' + p.area_km2.toFixed(2) + ' km².');
     if (shallowCase) why.push('Mostly over optically shallow ground: tide level and sea floor change the colour between passes.');

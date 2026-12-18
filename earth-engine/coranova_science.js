@@ -1,5 +1,5 @@
 /**
- * CoastWatch – scientist tools (v2)
+ * CoraNova – scientist tools (v2)
  *
  * On-demand analyses for one anomaly cluster. Each runs only when a scientist
  * presses its button, so the main analysis stays fast.

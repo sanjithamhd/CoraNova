@@ -1,5 +1,5 @@
 /**
- * CoastWatch – export anomaly clusters for one date (for the record and the React dashboard).
+ * CoraNova – export anomaly clusters for one date (for the record and the React dashboard).
  * Run in the Code Editor, then start the tasks in the Tasks tab.
  * Output: GeoJSON in Google Drive folder "coastwatch_exports".
  */

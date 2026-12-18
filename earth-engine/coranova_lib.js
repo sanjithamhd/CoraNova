@@ -1,11 +1,11 @@
 /**
- * CoastWatch – shared Earth Engine library
+ * CoraNova – shared Earth Engine library
  * Mirfa–Marawah coastal region, Al Dhafra, Abu Dhabi
  *
  * Save this file in your Earth Engine repository as:
- *   users/nizalia0206/coastwatch:coastwatch_lib
+ *   users/sanjithamhd/coranova:coranova_lib
  * and load it from other scripts with:
- *   var CW = require('users/nizalia0206/coastwatch:coastwatch_lib');
+ *   var CW = require('users/sanjithamhd/coranova:coranova_lib');
  *
  * Everything here runs on real public datasets. Nothing is simulated.
  * See docs/METHODOLOGY.md for the maths and assumptions.
