@@ -27,7 +27,7 @@
 7. [Changes since Milestone 3](#7-changes-since-milestone-3)
 8. [Novelty](#8-novelty)
 9. [Feasibility and cost](#9-feasibility-and-cost)
-10. [EAD discussions](#10-ead-discussions)
+10. [EAD and Al Dhafra Municipality Discussions](#10-ead-and-al-dhafra-municipality-discussions)
 11. [Future work](#11-future-work)
 12. [Impact and vision](#12-impact-and-vision)
 13. [Repository](#13-repository)
