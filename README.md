@@ -320,15 +320,16 @@ The running cost of the software is small compared with one bloom closing a beac
 
 ---
 
-## 10. EAD discussions
+## 10. EAD and Al Dhafra Municipality Discussions
 
-Team Anthos Terra has contacted the **Environment Agency – Abu Dhabi (EAD)** about potential collaboration.
+Team Anthos Terra has reached out to the **Environment Agency – Abu Dhabi (EAD)** and **Al Dhafra Municipality** to explore potential collaboration, technical guidance, and local validation opportunities for CoraNova.
 
-| Date | Status |
-|---|---|
-| December 2026 | The team asked to be put in touch with a marine scientist or remote-sensing specialist familiar with Al Dhafra's coast, to review the prototype. The request was forwarded to EAD's research and biodiversity teams. |
-| 15 December 2026 | EAD's ADERN facilitation team asked for a cover letter or presentation, so it can assess the meeting request. They asked it to cover the team, the project scope, the datasets needed, the expected outcomes and the support sought. |
-| Next | The team will submit the requested information. |
+| Date | Organisation | Status |
+|---|---|---|
+| December 2026 | EAD | The team requested an introduction to a marine scientist or remote-sensing specialist familiar with Al Dhafra's coast to review the prototype. The request was forwarded to EAD's research and biodiversity teams. |
+| 15 December 2026 | EAD | EAD's ADERN facilitation team requested a cover letter or presentation outlining the team, project scope, required datasets, expected outcomes, and support sought before assessing the meeting request. |
+| December 2026 | Al Dhafra Municipality | The team contacted municipality representatives to explore potential collaboration. The municipality indicated that the requested technical support was outside its scope. The team is exploring whether other forms of local coordination or facilitation may be possible. |
+| Next | Both | The team will submit the requested information to EAD and continue exploring suitable local collaboration opportunities. |
 
 <p align="center"><img src="docs/evidence/ead-response.png" width="600" alt="Email response from EAD's ADERN facilitation team, 15 Dec 2026"/><br/>EAD response, 15 December 2026</p>
 
@@ -340,8 +341,15 @@ Areas the team hopes to explore with EAD:
 - **Coastal monitoring:** complementing the existing buoys and sampling visits.
 - **Marine conservation:** seagrass, dugongs and turtles in the Marawah reserve.
 
+### Potential Engagement with Al Dhafra Municipality
+
+- Seeking introductions to relevant local organisations and stakeholders.
+- Exploring guidance on suitable local collaboration opportunities.
+- Identifying possible connections with community and environmental initiatives.
+
+
 > [!CAUTION]
-> Discussions are at an early stage and ongoing. **No formal partnership, agreement, endorsement or approval has been confirmed.** Nothing in this repository represents EAD support for CoraNova.
+> Discussions with both organisations are at an early stage and ongoing. No formal partnership, agreement, endorsement, or approval has been confirmed. Nothing in this repository should be interpreted as official support from EAD or Al Dhafra Municipality.
 
 ---
 
