@@ -87,7 +87,7 @@ CoraNova monitors the whole coast with Sentinel-2 imagery. It compares each loca
 | Pitch deck | https://coranova-pitch.vercel.app/#1 |
 | Pitch video | https://canva.link/4wakj36zspf9zt9 |
 | Satellite console | https://coranova.projects.earthengine.app/view/coranova |
-| Product walkthrough (2 min 48 s) | https://coranova.vercel.app/demo/ |
+| Product walkthrough (2 min 48 s) | https://coranova.vercel.app/platform/ |
 
 ---
 
