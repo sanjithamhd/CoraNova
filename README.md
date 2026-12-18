@@ -270,12 +270,9 @@ Details: [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md)
 | Tracking | Alert map, repeat sightings, progress tracker, forward-only status |
 | Response | Response recorded after the laboratory result |
 | Website | Product-first homepage (challenge, monitoring gap, See → Check → Act walkthrough, coast map, team) and a platform hub |
-| Arabic home page | The whole home page switches between Arabic and English, right to left, with one button; the choice carries over to the platform and citizen pages |
 | Accessibility | An accessibility button on the home page and the platform: three text sizes, high contrast, stop animations, highlight links and a readable font, remembered on the device |
 | Guided tours | Step-by-step tours on the platform page (9 steps, Arabic and English), in Investigations (each tab in turn) and in the satellite console (11 steps, with the control being described outlined) |
 | Staff sign-in | Show / hide password button, and Enter to sign in |
-| Team | Full team names on the website |
-| Pitch | 8-slide interactive deck with a calm ocean-and-space score, and a demo video |
 | Configuration | Added after the 15 December deadline: the Supabase project URL and publishable (public) key in `config.js`, so the live citizen and staff apps connect to the database. No secret or service-role keys are in the repository. |
 
 ---
