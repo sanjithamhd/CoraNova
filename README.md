@@ -165,9 +165,9 @@ This result is consistent with the system's purpose. In shallow, bright coastal 
 
 <table>
 <tr>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Satellite console, 6 Dec 2026<br/><code>docs/evidence/console-6dec2026.png</code></td>
-<td align="center"><b>[Screenshot placeholder]</b><br/>17 patches in Investigations<br/><code>docs/evidence/staff-17-patches.png</code></td>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Evidence card with eight checks<br/><code>docs/evidence/evidence-checks.png</code></td>
+<td align="center"><img src="docs/evidence/feedback-shaheen.png" width="300" alt="Written feedback from Dr H Shaheen, 15 Dec 2026"/><br/>Feedback: Dr H Shaheen</td>
+<td align="center"><img src="docs/evidence/feedback-kamaruddin.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
+<td align="center"><img src="docs/evidence/feedback-sumaya.png" width="300" alt="Written feedback from Sumaya Khan, 15 Dec 2026"/><br/>Feedback: Sumaya Khan</td>
 </tr>
 </table>
 
