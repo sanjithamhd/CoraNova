@@ -7,7 +7,7 @@
 **Tatweer Hackathon Edition 2 · Track 1: Environment · Team Anthos Terra**
  
 
-[Live website](https://coranova.vercel.app) · [Pitch deck](https://coranova-pitch.vercel.app/#1) · [Satellite console](https://coranova.projects.earthengine.app/view/coranova) · [Demo](https://coranova.vercel.app/demo/)
+[Live website](https://coranova.vercel.app) · [Pitch deck](https://coranova-pitch.vercel.app/#1) · [Satellite console](https://coranova.projects.earthengine.app/view/coranova) · [Demo](https://canva.link/4wakj36zspf9zt9)
 
 </div>
 
