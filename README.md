@@ -163,7 +163,12 @@ CoraNova was run on real Sentinel-2 observations of the Mirfa–Marawah coast. T
 
 This result is consistent with the system's purpose. In shallow, bright coastal water, the evidence checks suppressed the most common sources of false alarms instead of escalating every anomaly.
 
-
+<table>
+<tr>
+<td align="center"><img src="docs/evidence/staff-17-patches.png" width="420" alt="Staff application after importing the 6 Dec 2026 CSV: 17 patches imported"/><br/>17 patches imported for 6 Dec 2026</td>
+<td align="center"><img src="docs/evidence/evidence-checks.png" width="420" alt="Alert card for a 6 Dec 2026 patch: Low confidence, evidence score 1/6 and the evidence checks"/><br/>Evidence card: confidence, z-scores and checks</td>
+</tr>
+</table>
 
 ### 5.2 External review: three testers
 
@@ -181,12 +186,10 @@ Three reviewers from outside the development team sent written feedback on 15 De
 <table>
 <tr>
 <td align="center"><img src="docs/evidence/feedback-shaheen.png" width="300" alt="Written feedback from Dr H Shaheen, 15 Dec 2026"/><br/>Feedback: Dr H Shaheen</td>
-<td align="center"><img src="docs/evidence/feedback-kamaruddin.png.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
+<td align="center"><img src="docs/evidence/feedback-kamaruddin.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
 <td align="center"><img src="docs/evidence/feedback-sumaya.png" width="300" alt="Written feedback from Sumaya Khan, 15 Dec 2026"/><br/>Feedback: Sumaya Khan</td>
 </tr>
 </table>
-
-<sub>Redact personal contact details before adding the screenshots.</sub>
 
 ### 5.3 End-to-end workflow
 
@@ -204,8 +207,8 @@ The complete sequence was run on the live system:
 
 <table>
 <tr>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Alert progress tracker<br/><code>docs/evidence/alert-journey.png</code></td>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Citizen report on a phone<br/><code>docs/evidence/citizen-report.png</code></td>
+<td align="center"><img src="docs/evidence/alert-journey.png" width="420" alt="Progress tracker for a real 6 Dec 2026 alert, with simulated shore report and investigation"/><br/>Alert progress tracker (shore report and investigation simulated)</td>
+<td align="center"><img src="docs/evidence/citizen-report.png" width="200" alt="Report to Protect citizen form on a phone"/><br/>Citizen report on a phone</td>
 </tr>
 </table>
 
@@ -233,8 +236,6 @@ Details: [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md)
 | Link satellite and ground observations | **Community verification:** *"Satellite asks you"* requests offer a link, a QR code and WhatsApp sharing, with a message in Arabic and English. Reports are matched to their alert, with the distance from the requested point. |
 | Map, history and the full workflow | **Alert tracking:** a map of alerts by confidence and of citizen reports, plus repeat-sighting notes within 1 km. Each alert has a progress tracker: detected, reviewed, request sent, shore reports, investigation, lab result, response. Status only moves forward. |
 | Response after detection | Investigations record the response decided, with sonication among the options. CoraNova records decisions; it does not start interventions. |
-
-<p align="center"><b>[Screenshot placeholder]</b> Alert card at Milestone 3 and now · <code>docs/evidence/before-after-alert-card.png</code></p>
 
 ---
 
@@ -364,14 +365,8 @@ AI tools supported parts of this project. The team directed the work, reviewed e
 
 | Tool | Used for |
 |---|---|
-| Claude (Anthropic) | Coding help (website, citizen and staff applications, Earth Engine scripts), design, documentation, the pitch deck and the demo video |
+| Claude (Anthropic) | Coding, Debugging and Earth engine scripts |
 | Kokoro (open-source text-to-speech) | The AI-generated narration voice in the pitch video |
-
-What was not AI-generated:
-- the satellite data (Copernicus Sentinel-2);
-- the 6 December 2026 results;
-- the tester feedback (written by the testers themselves);
-- the EAD correspondence.
 
 Scientific claims were checked against the cited sources.
 
