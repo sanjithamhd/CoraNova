@@ -15,8 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="preconnect" href="https://upload.wikimedia.org">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="shared/home.css">
+  <link rel="stylesheet" href="shared/a11y.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,8 +32,9 @@
       <a href="#how" data-spy="how">How It Works</a>
       <a href="#coast" data-spy="coast">Our Coast</a>
       <a href="#about" data-spy="about">About Us</a>
-      <a class="nav-cta" href="platform/">Explore Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="nav-cta" href="platform/">Explore Platform <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
+    <button type="button" class="nav-lang" id="lang-btn" lang="ar" data-short="ع" aria-label="التبديل إلى العربية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label">العربية</span></button>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -52,7 +54,7 @@
     <p class="hero-sub">Watching over the waters of Al Dhafra.</p>
     <p class="hero-lead">An early-warning system using satellite observations to identify unusual changes in coastal water and help protect the Mirfa–Marawah coastline.</p>
     <div class="actions">
-      <a class="btn btn-sand btn-lg" href="#platform">Explore the Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-sand btn-lg" href="#platform">Explore the Platform <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-line light" href="#how">Discover How It Works</a>
     </div>
   </div>
@@ -165,7 +167,7 @@
             <li>Checks for clouds, tile seams, shallow sea floor and sediment</li>
             <li>High, medium or low confidence, with the reasons shown</li>
           </ul>
-          <a class="walk-link" href="staff/">Open Investigations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="walk-link" href="staff/">Open Investigations <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="shot">
           <img src="shared/assets/product/check-evidence.jpg" alt="An alert card from CoraNova Investigations showing a low confidence score, index bars and a list of evidence checks for a patch near Marawah" loading="lazy" decoding="async" width="1400" height="1246">
@@ -181,7 +183,7 @@
             <li>Field checklist, oxygen and gas readings, response taken</li>
             <li>Every alert tracked from detection to response</li>
           </ul>
-          <a class="walk-link" href="citizen/">See the public reporting app <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="walk-link" href="citizen/">See the public reporting app <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="shot">
           <img src="shared/assets/product/act-request.jpg" alt="A verification request in CoraNova with the patch coordinates, the question for people on the shore, a QR code and buttons to copy the link or share on WhatsApp" loading="lazy" decoding="async" width="1400" height="696">
@@ -227,18 +229,18 @@
       <span class="feature-n">02</span>
       <h3>Anomaly Investigation</h3>
       <p>Understand unusual water patterns and examine available supporting evidence.</p>
-      <span class="feature-go">Investigations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="feature-go">Investigations <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="feature feature-act reveal" href="citizen/">
       <span class="feature-n">03</span>
       <h3>Community Observations</h3>
       <p>Connect local observations with environmental monitoring.</p>
-      <span class="feature-go">Report to Protect <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="feature-go">Report to Protect <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
 
   <div class="wrap actions platform-cta">
-    <a class="btn btn-deep btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-deep btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn btn-line" href="citizen/">Report a Coastal Observation</a>
   </div>
 </section>
@@ -374,7 +376,7 @@
         <li><b>Beach visitors</b><span>can send a photo in under a minute</span></li>
       </ul>
       <div class="community-cta">
-        <a class="btn btn-deep" href="citizen/">Report a Coastal Observation <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-deep" href="citizen/">Report a Coastal Observation <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <figure class="mini-phone"><img src="shared/assets/product/citizen-report.jpg" alt="The reporting app’s last step: a short description and a choice of smell, with a Send report button" loading="lazy" decoding="async" width="600" height="1298"></figure>
       </div>
       <p class="small">Arabic and English, no sign-up needed.</p>
@@ -388,7 +390,7 @@
     <div class="about-text">
       <p class="eyebrow">About Us · Anthos Terra</p>
       <h2 id="about-title" class="display small">Why we built CoraNova.</h2>
-      <p>We are Anthos Terra, a student team from the University of West London, Ras Al Khaimah, competing in Tatweer Hackathon Edition 2 on the Environment track.</p>
+      <p>We are Anthos Terra, a student team from the University of West London, Ras Al Khaimah, and the Dubai College of Tourism, competing in Tatweer Hackathon Edition 2 on the Environment track.</p>
       <p>Al Dhafra’s coast supports extraordinary marine life and an essential water supply, yet no one can watch all of it from the water. We built CoraNova to test whether free satellite data, careful science and the people of the coast could together spot unusual changes sooner.</p>
     </div>
     <div class="about-side">
@@ -400,10 +402,10 @@
       </dl>
       <ul class="team-list">
         <li><b>Syeda Nizalia</b><span>Satellite analysis</span></li>
-        <li><b>Sanjitha</b><span>Front end and UI</span></li>
-        <li><b>Thaspeeha</b><span>Back end</span></li>
-        <li><b>Insia</b><span>Testing and documentation</span></li>
-        <li><b>Saima</b><span>Researcher</span></li>
+        <li><b>Sanjitha Mohammed Furkan</b><span>Front end and UI</span></li>
+        <li><b>Thaspeeha Vahithu</b><span>Back end</span></li>
+        <li><b>Insia Syed</b><span>Testing and documentation</span></li>
+        <li><b>Saima Tasnim</b><span>Site research and geographical analysis</span></li>
       </ul>
     </div>
   </div>
@@ -419,7 +421,7 @@
     <p class="final-quote">The sea doesn’t always tell us when something is wrong. Now, we have a way to listen.</p>
     <h2 id="final-title" class="display light">The Future of This Coast Starts With What We Notice Today.</h2>
     <div class="actions">
-      <a class="btn btn-sand btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-sand btn-lg" href="platform/">Launch CoraNova Platform <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-line light" href="citizen/">Report a Coastal Observation</a>
     </div>
   </div>
@@ -469,7 +471,9 @@
   </details>
 </footer>
 
+<script src="shared/home-i18n.js"></script>
 <script src="shared/home.js" defer></script>
+<script src="shared/a11y.js" defer></script>
 <script src="shared/earth.js" defer></script>
 </body>
 </html>
