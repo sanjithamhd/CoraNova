@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../shared/theme.css">
   <link rel="stylesheet" href="../staff/style.css">
+  <link rel="stylesheet" href="../shared/brand.css">
   <link rel="stylesheet" href="preview.css">
 </head>
 <body class="has-preview">
@@ -33,6 +35,8 @@
     <nav id="tabs" hidden aria-label="Staff sections">
       <button type="button" data-tab="reports" class="on">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8"/><path d="M3 13v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6h-5l-1.5 2.5h-5L8 13H3z"/></svg>Citizen reports</button>
+      <button type="button" data-tab="alerts">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>Satellite alerts</button>
       <button type="button" data-tab="requests">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 11.5l3-3 4 4-3 3z"/><path d="M10 10L6.5 6.5M14 14l3.5 3.5"/><path d="M4 9l2.5-2.5L4 4 1.5 6.5zM20 15l2.5 2.5L20 20l-2.5-2.5z"/><path d="M14.5 20.5a5 5 0 0 0 6-6"/></svg>Verification requests</button>
       <button type="button" data-tab="investigations">
@@ -43,6 +47,7 @@
   <script src="../shared/icons.js"></script>
   <script src="mock-supabase.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="mock-config.js"></script>
   <script src="../staff/app.js"></script>
 </body>

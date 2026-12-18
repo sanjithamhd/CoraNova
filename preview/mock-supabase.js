@@ -11,7 +11,7 @@
    Reset it with the "Reset sample data" button in the preview banner. */
 (function () {
   'use strict';
-  var DB_KEY = 'coranova.mockdb.v1', SIGNED_OUT_KEY = 'coranova.mock.signedOut';
+  var DB_KEY = 'coranova.mockdb.v2', SIGNED_OUT_KEY = 'coranova.mock.signedOut';
   var DEMO_USER = { id: '00000000-0000-4000-8000-000000000001', email: 'ranger.demo@example.org' };
 
   function iso(s) { return new Date(s).toISOString(); }
@@ -31,16 +31,16 @@
         { id: REQ3, lat: 24.530, lon: 53.387, obs_date: '2026-11-23', context: 'Shallow reef edge east of the island: is the colour change sand or algae?', status: 'closed', created_by: DEMO_USER.id, created_at: iso('2026-11-24T07:05:00Z') }
       ],
       reports: [
-        { id: 'a1b2c3d4-0001-4000-8000-000000000001', category: 'water_colour', description: 'مياه بنية مخضرة قرب الرصيف ورائحة خفيفة.', lat: 24.19021, lon: 53.37552, accuracy_m: 8, photo_path: 'sample/water_colour', request_id: REQ1, lang: 'ar', status: 'new', staff_notes: null, created_at: iso('2026-12-07T09:32:00Z') },
+        { id: 'a1b2c3d4-0001-4000-8000-000000000001', category: 'water_colour', description: 'مياه بنية مخضرة قرب الرصيف ورائحة خفيفة.', odour: 'fishy', lat: 24.19021, lon: 53.37552, accuracy_m: 8, photo_path: 'sample/water_colour', request_id: REQ1, lang: 'ar', status: 'new', staff_notes: null, created_at: iso('2026-12-07T09:32:00Z') },
         { id: 'a1b2c3d4-0002-4000-8000-000000000002', category: 'dead_fish', description: 'Around 20 small dead fish washed up along about 100 metres of beach this morning, mostly near the rocks at the north end. The water close to the shore looked darker than usual and slightly brown. There was no oil smell. I did not touch anything. Two other fishermen said they saw the same thing yesterday evening further along the coast, but I could not check that myself.', lat: 24.30113, lon: 53.11208, accuracy_m: 15, photo_path: 'sample/dead_fish', request_id: null, lang: 'en', status: 'under_review', staff_notes: 'Asked the nearest ranger team to visit at low tide.', created_at: iso('2026-12-06T05:58:00Z') },
         { id: 'a1b2c3d4-0003-4000-8000-000000000003', category: 'litter', description: 'Plastic bottles and an old net on the beach after the wind.', lat: 24.41502, lon: 52.98471, accuracy_m: 20, photo_path: null, request_id: null, lang: 'en', status: 'not_relevant', staff_notes: 'Litter only, no link to the satellite signal. Passed to the beach clean-up team.', created_at: iso('2026-12-04T13:20:00Z') },
-        { id: 'a1b2c3d4-0004-4000-8000-000000000004', category: 'water_colour', description: 'لون المياه أخضر داكن شمال الجزيرة.', lat: 24.45488, lon: 53.26831, accuracy_m: 6, photo_path: 'sample/water_colour_2', request_id: REQ2, lang: 'ar', status: 'supports_alert', staff_notes: 'Location matches the satellite patch. Field visit planned.', created_at: iso('2026-12-02T10:15:00Z') },
+        { id: 'a1b2c3d4-0004-4000-8000-000000000004', category: 'water_colour', description: 'لون المياه أخضر داكن شمال الجزيرة.', odour: 'musty', lat: 24.45488, lon: 53.26831, accuracy_m: 6, photo_path: 'sample/water_colour_2', request_id: REQ2, lang: 'ar', status: 'supports_alert', staff_notes: 'Location matches the satellite patch. Field visit planned.', created_at: iso('2026-12-02T10:15:00Z') },
         { id: 'a1b2c3d4-0005-4000-8000-000000000005', category: 'marine_animal', description: null, lat: null, lon: null, accuracy_m: null, photo_path: null, request_id: null, lang: 'ar', status: 'new', staff_notes: null, created_at: iso('2026-12-08T16:45:00Z') }
       ],
       investigations: [
-        { id: 'inv-0001', alert_id: REQ1, assignee: 'Ranger team A (sample)', status: 'under_investigation', findings: 'Discoloured patch about 200 m from the jetty. Water sample taken at the surface.', lab_result: null, checklist: { safety: true, photo: true, sample: true, clarity: true }, created_by: DEMO_USER.id, created_at: iso('2026-12-07T07:00:00Z'), updated_at: iso('2026-12-07T11:30:00Z') },
+        { id: 'inv-0001', alert_id: REQ1, assignee: 'Ranger team A (sample)', status: 'under_investigation', findings: 'Discoloured patch about 200 m from the jetty. Water sample taken at the surface.', lab_result: null, do_mgl: 3.1, nh3_mgl: 0.2, h2s_mgl: null, checklist: { safety: true, photo: true, sample: true, clarity: true }, created_by: DEMO_USER.id, created_at: iso('2026-12-07T07:00:00Z'), updated_at: iso('2026-12-07T11:30:00Z') },
         { id: 'inv-0002', alert_id: REQ2, assignee: null, status: 'open', findings: null, lab_result: null, checklist: {}, created_by: DEMO_USER.id, created_at: iso('2026-12-02T08:00:00Z'), updated_at: iso('2026-12-02T08:00:00Z') },
-        { id: 'inv-0003', alert_id: REQ3, assignee: 'Field scientist (sample)', status: 'resolved_no_issue', findings: 'Colour change explained by the shallow sandy bottom at low tide. No bloom indicators seen.', lab_result: null, checklist: { safety: true, photo: true, sample: true, clarity: true, do: true, ts: true, fauna: true, seagrass: true }, created_by: DEMO_USER.id, created_at: iso('2026-11-24T08:00:00Z'), updated_at: iso('2026-11-26T12:00:00Z') }
+        { id: 'inv-0003', alert_id: REQ3, assignee: 'Field scientist (sample)', status: 'resolved_no_issue', findings: 'Colour change explained by the shallow sandy bottom at low tide. No bloom indicators seen.', lab_result: 'Sample: low chlorophyll, no harmful species found (sample).', response: 'no_action', checklist: { safety: true, photo: true, sample: true, clarity: true, do: true, ts: true, fauna: true, seagrass: true }, created_by: DEMO_USER.id, created_at: iso('2026-11-24T08:00:00Z'), updated_at: iso('2026-11-26T12:00:00Z') }
       ],
       status_history: [
         { id: 'h1', entity: 'investigation', entity_id: 'inv-0001', old_status: null, new_status: 'open', note: 'Opened for ' + REQ1, by_user: DEMO_USER.id, at: iso('2026-12-07T07:00:00Z') },
@@ -51,12 +51,25 @@
         { id: 'h6', entity: 'investigation', entity_id: 'inv-0003', old_status: 'under_investigation', new_status: 'resolved_no_issue', note: 'Sandy bottom at low tide; no bloom indicators.', by_user: DEMO_USER.id, at: iso('2026-11-26T12:00:00Z') },
         { id: 'h7', entity: 'report', entity_id: 'a1b2c3d4-0002-4000-8000-000000000002', old_status: 'new', new_status: 'under_review', note: null, by_user: DEMO_USER.id, at: iso('2026-12-06T07:00:00Z') }
       ],
+      alerts: sampleAlerts(),
       photos: {}
     };
   }
+  // Made-up sample patches in the format of earth-engine/export_alerts.js (CSV). Not real observations.
+  function sampleAlerts() {
+    var base = { scene_shift: 0, z_threshold: 3, baseline_years: '2021-2025', source: 'COPERNICUS/S2_SR_HARMONIZED', staff_notes: null, imported_at: iso('2026-12-08T08:00:00Z'), updated_at: iso('2026-12-08T08:00:00Z') };
+    return [
+      Object.assign({ id: 'CW-20261201-24.452N53.271E', obs_date: '2026-12-01', lat: 24.452, lon: 53.271, area_km2: 0.9, dist_mirfa_km: 32.4, in_marawah: true, near_seam: false, z_ndci_mean: 4.1, z_ndci_max: 6.8, z_red_mean: 0.9, z_red_max: 1.8, z_fai_max: 3.4, ndci_mean: 0.052, base_ndci_mean: 0.017, n_base_min: 22, n_base_mean: 26, chl_frac_mean: 0.78, shallow_mean: 0.2, status: 'request_sent' }, base),
+      Object.assign({ id: 'CW-20261126-24.455N53.268E', obs_date: '2026-11-26', lat: 24.455, lon: 53.268, area_km2: 0.6, dist_mirfa_km: 32.6, in_marawah: true, near_seam: false, z_ndci_mean: 3.4, z_ndci_max: 4.2, z_red_mean: 0.6, z_red_max: 1.2, z_fai_max: 1.9, ndci_mean: 0.038, base_ndci_mean: 0.017, n_base_min: 21, n_base_mean: 25, chl_frac_mean: 0.61, shallow_mean: 0.25, status: 'under_review' }, base),
+      Object.assign({ id: 'CW-20261126-24.529N53.387E', obs_date: '2026-11-26', lat: 24.529, lon: 53.387, area_km2: 1.8, dist_mirfa_km: 46.2, in_marawah: true, near_seam: false, z_ndci_mean: 3.6, z_ndci_max: 5.1, z_red_mean: 1.2, z_red_max: 2.4, z_fai_max: 1.1, ndci_mean: 0.041, base_ndci_mean: 0.018, n_base_min: 21, n_base_mean: 27, chl_frac_mean: 0.22, shallow_mean: 0.81, status: 'new' }, base),
+      Object.assign({ id: 'CW-20261126-24.205N53.402E', obs_date: '2026-11-26', lat: 24.205, lon: 53.402, area_km2: 1.4, dist_mirfa_km: 6.1, in_marawah: false, near_seam: false, z_ndci_mean: 2.6, z_ndci_max: 5.3, z_red_mean: 4.2, z_red_max: 6.0, z_fai_max: 1.2, ndci_mean: 0.044, base_ndci_mean: 0.016, n_base_min: 19, n_base_mean: 24, chl_frac_mean: 0.08, shallow_mean: 0.15, status: 'new' }, base),
+      Object.assign({ id: 'CW-20261126-24.310N53.105E', obs_date: '2026-11-26', lat: 24.31, lon: 53.105, area_km2: 0.9, dist_mirfa_km: 37.5, in_marawah: false, near_seam: false, z_ndci_mean: 0.8, z_ndci_max: 1.6, z_red_mean: 3.8, z_red_max: 5.6, z_fai_max: 0.8, ndci_mean: 0.03, base_ndci_mean: 0.016, n_base_min: 18, n_base_mean: 24, chl_frac_mean: 0.1, shallow_mean: 0.2, status: 'dismissed' }, base),
+      Object.assign({ id: 'CW-20261126-24.402N52.971E', obs_date: '2026-11-26', lat: 24.402, lon: 52.971, area_km2: 0.4, dist_mirfa_km: 50.3, in_marawah: true, near_seam: true, z_ndci_mean: 3.1, z_ndci_max: 3.5, z_red_mean: 2.2, z_red_max: 3.1, z_fai_max: 0.5, ndci_mean: 0.022, base_ndci_mean: 0.015, n_base_min: 16, n_base_mean: 20, chl_frac_mean: 0.3, shallow_mean: 0.4, status: 'new' }, base)
+    ];
+  }
 
   function load() {
-    try { var s = localStorage.getItem(DB_KEY); if (s) return JSON.parse(s); } catch (e) { /* ignore */ }
+    try { var s = localStorage.getItem(DB_KEY); if (s) { var o = JSON.parse(s); if (!o.alerts) o.alerts = sampleAlerts(); return o; } } catch (e) { /* ignore */ }
     var d = seed(); save(d); return d;
   }
   function save(d) {
@@ -100,11 +113,12 @@
     var now = new Date().toISOString();
     if (table === 'reports') return Object.assign({ id: uuid(), status: 'new', staff_notes: null, reviewed_by: null, reviewed_at: null, created_at: now }, r);
     if (table === 'investigations') return Object.assign({ id: uuid(), status: 'open', findings: null, lab_result: null, checklist: {}, created_at: now, updated_at: now }, r);
+    if (table === 'alerts') return Object.assign({ status: 'new', staff_notes: null, imported_at: now, updated_at: now }, r);
     if (table === 'verification_requests') return Object.assign({ status: 'open', created_at: now }, r);
     if (table === 'status_history') return Object.assign({ id: uuid(), at: now }, r);
     return Object.assign({}, r);
   }
-  var WRITABLE = { reports: 1, investigations: 1, verification_requests: 1, status_history: 1, staff: 1 };
+  var WRITABLE = { reports: 1, investigations: 1, verification_requests: 1, status_history: 1, staff: 1, alerts: 1 };
 
   // ------------------------------------------------------------------ query builder
   function Query(table) {
@@ -148,9 +162,12 @@
       Array.prototype.push.apply(db[t], list);
       out = list.map(clone);
     } else if (this.op === 'upsert') {
-      var r = this.payload, existing = db[t].filter(function (x) { return x.id === r.id; })[0];
-      if (existing) { Object.assign(existing, r); out = [clone(existing)]; }
-      else { var n = defaults(t, r); db[t].push(n); out = [clone(n)]; }
+      out = [];
+      (Array.isArray(this.payload) ? this.payload : [this.payload]).forEach(function (r) {
+        var existing = db[t].filter(function (x) { return x.id === r.id; })[0];
+        if (existing) { Object.assign(existing, r); out.push(clone(existing)); }
+        else { var n = defaults(t, r); db[t].push(n); out.push(clone(n)); }
+      });
     } else if (this.op === 'update') {
       out = [];
       db[t].forEach(function (x) { if (self.match(x)) { Object.assign(x, self.payload); out.push(clone(x)); } });
