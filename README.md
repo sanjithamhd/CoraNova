@@ -163,13 +163,7 @@ CoraNova was run on real Sentinel-2 observations of the Mirfa–Marawah coast. T
 
 This result is consistent with the system's purpose. In shallow, bright coastal water, the evidence checks suppressed the most common sources of false alarms instead of escalating every anomaly.
 
-<table>
-<tr>
-<td align="center"><img src="docs/evidence/feedback-shaheen.png" width="300" alt="Written feedback from Dr H Shaheen, 15 Dec 2026"/><br/>Feedback: Dr H Shaheen</td>
-<td align="center"><img src="docs/evidence/feedback-kamaruddin.png.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
-<td align="center"><img src="docs/evidence/feedback-sumaya.png" width="300" alt="Written feedback from Sumaya Khan, 15 Dec 2026"/><br/>Feedback: Sumaya Khan</td>
-</tr>
-</table>
+
 
 ### 5.2 External review: three testers
 
@@ -186,9 +180,9 @@ Three reviewers from outside the development team sent written feedback on 15 De
 
 <table>
 <tr>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Feedback: Dr. H. Shaheen<br/><code>docs/evidence/feedback-shaheen.png</code></td>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Feedback: F. Kamaruddin<br/><code>docs/evidence/feedback-kamaruddin.png</code></td>
-<td align="center"><b>[Screenshot placeholder]</b><br/>Feedback: S. Khan<br/><code>docs/evidence/feedback-khan.png</code></td>
+<td align="center"><img src="docs/evidence/feedback-shaheen.png" width="300" alt="Written feedback from Dr H Shaheen, 15 Dec 2026"/><br/>Feedback: Dr H Shaheen</td>
+<td align="center"><img src="docs/evidence/feedback-kamaruddin.png.png" width="300" alt="Written feedback from F. Kamaruddin, 15 Dec 2026"/><br/>Feedback: F. Kamaruddin</td>
+<td align="center"><img src="docs/evidence/feedback-sumaya.png" width="300" alt="Written feedback from Sumaya Khan, 15 Dec 2026"/><br/>Feedback: Sumaya Khan</td>
 </tr>
 </table>
 
