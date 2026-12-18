@@ -9,12 +9,6 @@
 
 [Live website](https://coranova.vercel.app) · [Pitch deck](https://coranova-pitch.vercel.app/#1) · [Satellite console](https://coranova.projects.earthengine.app/view/coranova) · [Demo](https://coranova.vercel.app/demo/)
 
-![Status](https://img.shields.io/badge/status-working%20prototype-2FB89A?style=flat-square)
-![Data](https://img.shields.io/badge/data-Sentinel--2%20L2A-0F354D?style=flat-square)
-![Engine](https://img.shields.io/badge/analysis-Google%20Earth%20Engine-4285F4?style=flat-square)
-![Backend](https://img.shields.io/badge/backend-Supabase-3FCF8E?style=flat-square)
-![Validation](https://img.shields.io/badge/field%20validation-pending-D97A62?style=flat-square)
-
 </div>
 
 > [!IMPORTANT]
