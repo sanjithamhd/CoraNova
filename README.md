@@ -134,7 +134,7 @@ flowchart LR
    Pixels with a robust z-score of 3 or more are grouped into patches.
 2. **Clean-up:** clouds and haze (Cloud Score+, with a 300 m buffer), shallow sea floor and tide, shoreline pixels and tile seams are removed or labelled.
 3. **Evidence and ranking:** each patch receives eight evidence checks and a rule-based evidence score out of 6. It is then classified **High**, **Medium** or **Low** confidence, with written reasons. The console also checks the previous and next satellite pass.
-4. **Community verification:** staff convert a patch into a *"Satellite asks you"* request, with a link, a QR code and a WhatsApp message in Arabic and English. Respondents submit a photo, their location and any smell.
+4. **Community verification:** when the satellite cannot tell whether a patch is a bloom, staff convert it into a "Satellite asks you" request.
 5. **Confirmation:** field investigations record dissolved oxygen, ammonia and hydrogen sulphide. An alert cannot be marked *bloom confirmed* without a laboratory result.
 
 Detailed method: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
