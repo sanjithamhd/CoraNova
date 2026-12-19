@@ -11,6 +11,8 @@
 
 </div>
 
+> **Judges:** see [JUDGES.md](JUDGES.md) for the working MVP, architecture, code guide and what is real.
+
 > [!IMPORTANT]
 > CoraNova provides **early warning, not diagnosis**. It flags water whose colour is unusual for that place and season. A harmful algal bloom can only be confirmed by laboratory analysis.
 
@@ -388,7 +390,6 @@ CoraNova aims to make coastal change visible **while there is still time to act*
 |---|---|
 | `earth-engine/` | Satellite console: detection, clean-up, ranking, scientist tools, alert export |
 | `index.html`, `shared/` | Website and shared design |
-| `demo/` | Product walkthrough and feature maps |
 | `platform/` | Platform hub |
 | `citizen/` | Report to Protect: citizen reporting, Arabic first, no sign-up |
 | `staff/` | Investigations: alerts, map, tracker, requests, reports, field investigations |
