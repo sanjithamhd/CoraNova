@@ -396,6 +396,8 @@ CoraNova aims to make coastal change visible **while there is still time to act*
 | `supabase/` | Schema, Row Level Security, storage, datasets |
 | `ocean/` | Indicative drift model |
 | `docs/` | Methodology, datasets, setup, testing and limitations |
+| `screenshots/` | Citizen app screenshots on three phone sizes, in Arabic and English, with accessibility check results (`_checks.json`) |
+| `preview/` | Offline preview for local testing: the citizen and staff apps running on a mock database, so they open without a Supabase project. Not part of the live site. |
 
 **Run locally**
 
