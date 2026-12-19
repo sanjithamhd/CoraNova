@@ -105,8 +105,8 @@ CoraNova monitors the whole coast with Sentinel-2 imagery. It compares each loca
 | | |
 |---|---|
 | Sign-in page | https://coranova.vercel.app/staff/ |
-| Email | `coranovaapp16@gmail.com` |
-| Password | `hello26@` |
+| Email | `vahithuthaspeeha@gmail.com` |
+| Password | `hello1` |
 
 <sub>A demo account for judges and reviewers, shared for the hackathon review period. Its password will be changed after judging.</sub>
 
