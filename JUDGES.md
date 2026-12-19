@@ -2,7 +2,8 @@
 
 **Team Anthos Terra · Tatweer Hackathon Edition 2 · Track 1: Environment**
 
-This page collects what judges need to see CoraNova working: what to open, how it is built, where the new ideas are in the code, and what is real. The full project write-up is in [README.md](README.md).
+A technical walkthrough of CoraNova: the live system, its architecture, what is new, and where to find it in the code. It also shows clearly which parts run on real data, which were tested with sample entries, and which are still planned.
+The full project write-up is in [README.md](README.md).
 
 > [!IMPORTANT]
 > CoraNova gives **early warning, not diagnosis**. It flags water whose colour is unusual for that place and season. Only a laboratory result can confirm a harmful algal bloom, and the app enforces this.
