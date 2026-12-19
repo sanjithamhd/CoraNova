@@ -3,7 +3,8 @@
 **Team Anthos Terra · Tatweer Hackathon Edition 2 · Track 1: Environment**
 
 A technical walkthrough of CoraNova: the live system, its architecture, what is new, and where to find it in the code. It also shows clearly which parts run on real data, which were tested with sample entries, and which are still planned.
-The full project write-up is in [README.md](README.md).
+
+For the complete project documentation, see [README.md](README.md).
 
 > [!IMPORTANT]
 > CoraNova gives **early warning, not diagnosis**. It flags water whose colour is unusual for that place and season. Only a laboratory result can confirm a harmful algal bloom, and the app enforces this.
@@ -142,7 +143,16 @@ Tables are defined in [`supabase/schema.sql`](supabase/schema.sql) and [`supabas
 
 ### Run it yourself
 
-**Website, staff and citizen apps**
+**Quickest: no setup, no accounts**
+
+```bash
+git clone <this repository> && cd <repository folder>
+python3 -m http.server 8000      # then open http://localhost:8000/preview/
+```
+
+The preview runs the real citizen and staff code against a mock database with **sample data** kept in your browser. Nothing is sent anywhere. The staff page opens already signed in, with sample reports, requests and investigations. It is for testing the code only; the live site uses the real database.
+
+**Full setup with your own database**
 
 ```bash
 # 1. In a Supabase project, run in order:
@@ -161,7 +171,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 **Drift model tests**
 
 ```bash
-cd ocean && python3 -m pytest test_advect.py     # 4 tests
+cd ocean && pip install numpy pytest && python3 -m pytest test_advect.py     # 4 tests
 ```
 
 Full setup: [`docs/SETUP.md`](docs/SETUP.md). The repository contains no secret keys; the browser uses only the Supabase publishable key.
@@ -190,11 +200,12 @@ We have not found another tool for this coast that combines these steps. Each pa
 | Sentinel-2 imagery, cloud masking and anomaly detection in the console | **Live, real data.** Not simulated. |
 | The 17 patches of 6 Dec 2026 in the staff app | **Real.** Exported from the console and imported as CSV. All 17 were rated Low confidence (13 tile seams, 4 sea floor or tide); no bloom was claimed. |
 | Staff app, citizen app, database, photo upload, requests, QR codes, investigations | **Live and working** on Vercel and Supabase. |
+| `preview/` folder | **Sample data only**, for running the code locally without a database. Not part of the live site. |
 | Citizen reports and the field investigation in our test run | **Test entries.** The testers were not on the Mirfa–Marawah coast, so their photos were not taken there. The app received, matched and tracked them correctly. |
 | Laboratory results | **None yet.** No field sampling has been done; the lab-result rule was tested with test entries. |
-| Alert delivery from Earth Engine to the staff app | **Manual step** (CSV export and import), not automatic yet. |
-| Drift model (`ocean/`) | **Working with unit tests, but not part of the live alert flow.** Indicative only. |
-| Buoy count and sampling frequency (2 buoys, about 4 visits a year) | From our desk research; not independently verified. |
+| Alert delivery from Earth Engine to the staff app | **Working, with one manual step.** Alerts are exported from the console as a CSV file and uploaded in the staff app. Automatic delivery is on the roadmap. |
+| Drift model (`ocean/`) | **Built and tested** (4 unit tests pass). Kept outside the live alert flow until it can be checked against field observations, so its results are indicative. |
+| Buoy count and sampling frequency (2 buoys, about 4 visits a year) | **From our desk research** on Al Dhafra marine monitoring. To be confirmed with EAD, as monitoring data is not public. |
 | EAD and Al Dhafra Municipality | **Early discussions only.** No partnership, agreement or endorsement. See section 10 of the README. |
 | Citizen rewards, Sentinel-3, in-situ sensors, automatic delivery | **Future work**, not built. |
 
