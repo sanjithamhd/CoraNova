@@ -26,8 +26,8 @@ For the complete project documentation, see [README.md](README.md).
 
 | | |
 |---|---|
-| Email | `coranovaapp16@gmail.com` |
-| Password | `hello26@` |
+| Email | `vahithuthaspeeha@gmail.com` |
+| Password | `hello1` |
 
 **A full run-through to try:** in the staff app, open a 6 Dec 2026 alert → create a *"Satellite asks you"* request (link, QR code, WhatsApp text) → open the link on a phone and send a citizen report → back in the staff app, see the report matched to the alert with its distance → open an investigation, enter O₂ / NH₃ / H₂S readings → try to mark **Bloom confirmed** without a lab result: the app refuses.
 
